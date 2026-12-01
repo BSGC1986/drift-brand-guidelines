@@ -444,6 +444,28 @@ input[type=range]{width:100%;accent-color:var(--pine)}
 .close p{color:rgba(230,221,203,.8);font-size:14px}
 
 
+
+.mani{margin:10px 0 90px;max-width:30ch}
+.mani p{font-family:var(--serif);font-weight:300;font-size:clamp(22px,2.3vw,32px);line-height:1.35;color:var(--paper);max-width:none;margin-bottom:18px}
+.mani p.s{font-style:italic;color:var(--ember-light)}
+.mani p:last-child{font-style:italic;margin-top:30px}
+.js .mani.rv p{opacity:0;transform:translateY(14px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.js .mani.rv.in p{opacity:1;transform:none}
+.js .mani.rv.in p:nth-child(1){transition-delay:0.00s}.js .mani.rv.in p:nth-child(2){transition-delay:0.35s}.js .mani.rv.in p:nth-child(3){transition-delay:0.70s}.js .mani.rv.in p:nth-child(4){transition-delay:1.05s}.js .mani.rv.in p:nth-child(5){transition-delay:1.40s}.js .mani.rv.in p:nth-child(6){transition-delay:1.75s}
+.val .body .cols{grid-template-columns:52px 1.35fr 1fr;gap:18px 40px;padding:4px 0 34px}
+.val .hl{font-family:var(--serif);font-weight:300;font-size:clamp(22px,2.2vw,30px);line-height:1.25;color:var(--paper);display:block;margin-bottom:12px}
+.val .body p{font-size:16.5px;line-height:1.6}
+.val ul{list-style:none;border-top:1px solid var(--line-d)}
+.val li{padding:9px 0;border-bottom:1px solid var(--line-d);font-size:15px;color:rgba(230,221,203,.88)}
+.val .nev{margin-top:14px;font-size:15px;color:rgba(230,221,203,.88)}
+.val .nev s{color:rgba(230,221,203,.88)}
+.terr{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:14px;border-top:1px solid var(--line-d)}
+.terr div{padding:18px 16px 18px 0;border-bottom:1px solid var(--line-d)}
+.terr b{display:block;font-family:var(--display);font-weight:500;text-transform:uppercase;letter-spacing:.08em;font-size:13px;color:rgba(230,221,203,.75);margin-bottom:6px}
+.terr span{font-family:var(--serif);font-size:19px;line-height:1.3;color:rgba(230,221,203,.8)}
+.terr div.me b{color:var(--ember-light)}.terr div.me span{color:var(--paper)}
+@media (max-width:860px){.terr{grid-template-columns:1fr 1fr}.val .body .cols{grid-template-columns:1fr}}
+
 /* ---------- positioning ---------- */
 .gapq{font-family:var(--serif);font-weight:300;font-size:clamp(24px,2.6vw,36px);line-height:1.3;max-width:30ch;color:var(--soot);margin:10px 0 26px}
 .closures{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line);margin-top:10px}
@@ -639,7 +661,13 @@ input[type=range]{width:100%;accent-color:var(--pine)}
       <cite class="hand">— why Drift exists</cite>
     </div>
   </div>
+  <h3 class="rv" style="color:var(--paper)">What we believe <span class="prop">Proposed copy</span></h3>
+  <div class="mani rv"><p>Some of the best hours happen around a fire.</p><p>On a beach after the light has gone. In a lay-by with a flask going round. On the sofa when the rain finally comes in.</p><p class="s">We make clothes for those hours.</p><p>Heavy cotton that holds its shape. A cut that stays put when you reach for another log. A shirt you pull on without thinking, because it has been everywhere with you.</p><p>We don&rsquo;t chase summits and we don&rsquo;t shout. We&rsquo;d rather take the long way, and stay a while when we get there.</p><p>Wear it in. Keep it for years. Pull up a chair.</p></div>
+  <h3 class="rv" style="color:var(--paper)">Our five values <span class="prop">Proposed copy</span></h3>
   <div class="vals rv" id="vals"></div>
+  <h3 class="rv" style="color:var(--paper)">Where our voice sits</h3>
+  <p class="rv">The brands we admire each own a feeling. Drift's is different: not getting away from people, but the people around the fire, out there and back home.</p>
+  <div class="terr rv"><div><b>Passenger</b><span>Escaping the everyday</span></div><div><b>Fjällräven</b><span>Going slowly, treading carefully</span></div><div><b>FatFace, Weird Fish</b><span>Weekend fun with family and friends</span></div><div><b>Rab, Montane</b><span>Further, faster, harder</span></div><div class="me"><b>Drift</b><span>Who’s there when you get back to the fire</span></div></div>
   <div class="persona rv" aria-label="Brand personality"><span>Grounded</span><span>Calm</span><span>Warm</span><span>Observant</span><span>Understated</span></div>
  </div>
 </section>
@@ -935,7 +963,7 @@ input[type=range]{width:100%;accent-color:var(--pine)}
     <div><b>Invite, don't command</b><p>“Stay a while”, not “Get out there now!”</p></div>
     <div><b>No shouting</b><p>No exclamation marks in headlines, no emoji strings.</p></div>
     <div><b>We and you</b><p>Never “the brand” or “our customers”.</p></div>
-    <div><b>UK English, always true</b><p>Colour, grey, travelling. If we can't prove it, we don't say it.</p></div>
+    <div><b>Concrete, not corporate</b><p>Tide marks and pine needles, not “excellence” and “vitality”.</p></div><div><b>UK English, always true</b><p>Colour, grey, travelling. If we can't prove it, we don't say it.</p></div>
   </div>
  </div>
 </section>
@@ -1100,12 +1128,8 @@ links.forEach(a=>a.addEventListener('click',()=>document.body.classList.remove('
 document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=$(a.getAttribute('href'));if(t){e.preventDefault();t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});}}));
 
 /* values */
-const V=[['Quality through subtlety','Good clothing doesn’t shout.','Small woven labels, tonal embroidery, branding no bigger than a palm.'],
-['Built for the anti-landfill generation','No fast fashion or seasonal churn.','Garments that hold shape, colour and relevance year after year. Core colours carried over, not dropped.'],
-['Comfort without compromise','Moves with you from camp to coast path to coffee in town.','Relaxed cuts, proper body length, nothing clingy or riding up.'],
-['Honest provenance','Transparency is part of the craft.','Organic cotton, low-impact dyes, named mills. Every claim backed by a certificate or a fact.'],
-['Anywhere, never somewhere','Launched in the UK, not tied to flags or local clichés.','Pine forests, open roads, ocean swells, mountain horizons – unnamed.']];
-$('#vals').innerHTML=V.map((v,i)=>`<div class="val"${i===0?' open':''}><button type="button" aria-expanded="${i===0}"><span class="n">0${i+1}</span><span class="t">${v[0]}</span><span class="pl"></span></button><div class="body"><div><div class="cols"><span></span><p><span class="k">What it means</span>${v[1]}</p><p><span class="k">How it shows up</span>${v[2]}</p></div></div></div></div>`).join('');
+const V=[["Quality through subtlety", "Good clothes don’t need to shout.", "Our name sits on a small woven tab, not across your chest. The effort goes where you can feel it: the weight of the cotton, the fall of the shoulder, a collar that still sits right after a year of wear. If someone asks where it’s from, that’s all the advertising we need.", ["Branding no bigger than a palm", "Tonal embroidery and woven labels", "One touch of Ember, never more"], "Logos as the product."], ["Built for the anti-landfill generation", "Buy it once. Wear it in.", "The best tee you own is the one that’s been everywhere with you. We design for that: heavy cloth, proper seams, and core colours we carry from year to year, so your favourite never gets discontinued. We’d rather sell you one good shirt than three you’ll forget.", ["Core colours carried over, not dropped", "Designed for cost per wear, not the next drop", "Repairs before replacements (proposed)"], "Seasonal churn, or discounts as a habit."], ["Comfort without compromise", "From the first brew to the last log on the fire.", "A good day outdoors doesn’t stop to change clothes. It starts with a cold walk to the van and ends with your feet up by the stove. So there’s room in the fit: easy through the shoulders, long in the body, and never riding up when you reach.", ["The same fit block in every drop", "Garment measurements in centimetres", "Relaxed, never sloppy"], "Compression, skin-tight or “performance fit”."], ["Honest provenance", "If we can’t show it, we won’t say it.", "We’ll tell you which mill made the cloth, how heavy it is, how it was printed and where we’ve fallen short. Making things properly is the starting point, not the sales pitch. Every claim on a Drift label has a certificate or a fact behind it.", ["Mills and makers named", "Trade-offs shared openly", "Claims backed by certificates on file"], "“Eco-friendly” with nothing behind it."], ["Anywhere, never somewhere", "Any coast. Any hill. Any kitchen table.", "Drift started in the UK, but it isn’t a postcard. No flags, no landmarks, no seaside puns. Just the things that feel the same wherever you are: wind off the water, a path through the pines, a lamp in the window when you get back.", ["Places left unnamed", "Hills and lakes as much as the coast", "A UK brand with a global feel"], "Landmarks, flags or place-name slogans."]];
+$('#vals').innerHTML=V.map((v,i)=>`<div class="val"${i===0?' open':''}><button type="button" aria-expanded="${i===0}"><span class="n">0${i+1}</span><span class="t">${v[0]}</span><span class="pl"></span></button><div class="body"><div><div class="cols"><span></span><div><span class="hl">${v[1]}</span><p>${v[2]}</p></div><div><span class="k">How it shows up</span><ul>${v[3].map(x=>`<li>${x}</li>`).join('')}</ul><p class="nev"><span class="k">We’d never</span>${v[4]}</p></div></div></div></div></div>`).join('');
 $$('.val button').forEach(b=>b.onclick=()=>{const v=b.parentElement,o=v.hasAttribute('open');v.toggleAttribute('open',!o);b.setAttribute('aria-expanded',!o)});
 
 /* moods */
