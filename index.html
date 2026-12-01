@@ -63,7 +63,7 @@ section{position:relative;padding:clamp(80px,11vw,150px) var(--gutter)}
 .wrap{max-width:1180px;margin:0 auto}
 .dark{background:var(--pine);color:var(--oat)}
 .dark .lede,.dark p{color:rgba(230,221,203,.86)}
-.paper{background:var(--paper)}
+.paper{background:var(--oat)}
 
 /* ---------- type ---------- */
 h1,h2,h3{font-family:var(--display);font-weight:600;text-transform:uppercase;line-height:1.02;letter-spacing:.01em;text-wrap:balance}
@@ -664,6 +664,22 @@ input[type=range]{width:100%;accent-color:var(--pine)}
 .ctl .more summary::after{content:"+";font-size:16px;line-height:1;transition:transform .35s var(--ease-io)}
 .ctl .more[open] summary::after{transform:rotate(45deg)}
 .ctl .more>*:not(summary){margin-top:14px}
+/* ---- hierarchy v2 ---- */
+.sub{padding-top:0}
+.sub .wrap{border-top:1px solid var(--line);padding-top:clamp(48px,6vw,84px)}
+#position,#position-map,#position-price{padding-bottom:clamp(40px,5vw,72px)}
+.sub-h{font-size:clamp(30px,3.4vw,46px)}
+.fold{margin-top:48px;border-top:1px solid var(--line)}
+.fold>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;padding:18px 0;font-family:var(--display);text-transform:uppercase;letter-spacing:.1em;font-size:15px;color:var(--soot)}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary::after{content:"+";font-size:22px;line-height:1;transition:transform .35s var(--ease-io)}
+.fold[open]>summary::after{transform:rotate(45deg)}
+.fold[open]{padding-bottom:12px}
+.rail nav li.subl a{padding-left:36px;font-size:11.5px;letter-spacing:.07em;color:var(--mist-text)}
+.rail nav li.subl a.on{color:var(--soot)}
+body.ondark .rail nav li.subl a{color:rgba(230,221,203,.6)}
+.od .grp{font-family:var(--display);font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ember-text);margin:26px 0 8px}
+.od h3+.grp{margin-top:14px}
 /* ---- motion v1: one easy-ease curve, simple and quiet ---- */
 :root{--ease-io:cubic-bezier(.45,0,.25,1)}
 .js .rv{filter:none;transform:translateY(18px);transition:opacity .9s var(--ease-io),transform .9s var(--ease-io)}
@@ -701,6 +717,9 @@ main table tbody tr:hover{background:rgba(60,49,54,.04)}
     <li><a href="#values"><span>02</span>Values</a></li>
     <li><a href="#audience"><span>03</span>Who we're for</a></li>
     <li><a href="#position"><span>04</span>Market positioning</a></li>
+    <li class="subl"><a href="#position-map">Where Drift sits</a></li>
+    <li class="subl"><a href="#position-price">Price and cost per wear</a></li>
+    <li class="subl"><a href="#position-route">Route to market</a></li>
     <li><a href="#direction"><span>05</span>Creative direction</a></li>
     <li class="part" aria-hidden="true">Identity</li>
     <li><a href="#logo"><span>06</span>Logo</a></li>
@@ -797,7 +816,7 @@ main table tbody tr:hover{background:rgba(60,49,54,.04)}
 </section>
 
 <!-- 4 POSITIONING -->
-<section id="position" class="paper">
+<section id="position">
  <div class="wrap">
   <h2 class="rv">Market positioning<small>The quiet sweet spot between technical kit and seaside novelty.</small></h2>
   <p class="lede rv" style="max-width:44ch">For adventurous, outdoor-loving adults who value substance over flash, Drift makes heavyweight, subtly branded clothing from ethically sourced natural fabrics – comfortable, flattering and built to last for years.</p>
@@ -812,6 +831,12 @@ main table tbody tr:hover{background:rgba(60,49,54,.04)}
     <div><b>46</b><span>Ted Baker UK stores closed, 2024</span></div>
   </div>
 
+ </div>
+</section>
+
+<section id="position-map" class="sub">
+ <div class="wrap">
+  <h2 class="rv sub-h">Where Drift sits<small>The map, the three archetypes and the closest rivals.</small></h2>
   <h3 class="rv">Positioning map</h3>
   <p class="rv">Switch the lens to see where Drift sits. Tap a brand for our read on it.</p>
   <div class="lens rv" role="group" aria-label="Map lens"><button aria-pressed="true" data-l="0">Price × volume</button><button aria-pressed="false" data-l="1">Everyday × technical</button></div>
@@ -852,6 +877,12 @@ main table tbody tr:hover{background:rgba(60,49,54,.04)}
     <div class="rp" role="tabpanel" id="rp3" aria-labelledby="rt3" hidden><div><span class="k">What happened</span><p>Bestseller is closing its premium menswear label Annarr after three years. Its organic cotton tees started at £35 – Drift's exact price.</p></div><div class="ans"><span class="k">The lesson</span><p>A better tee alone doesn't win. Drift needs the lifestyle story and a physical presence, not just the product.</p></div></div>
   </div>
 
+ </div>
+</section>
+
+<section id="position-price" class="sub">
+ <div class="wrap">
+  <h2 class="rv sub-h">What it costs, and why<small>Above Uniqlo, below premium basics, and explained per wear.</small></h2>
   <h3 class="rv">Price ladder <span class="prop">Indicative</span></h3>
   <div class="ladder rv" aria-label="Tee prices from Uniqlo to premium basics">
     <div class="track"></div>
@@ -876,7 +907,21 @@ main table tbody tr:hover{background:rgba(60,49,54,.04)}
   </div>
   <p class="rv" style="margin-top:10px;font-size:13.5px">Illustrative numbers. Don't publish a wear-life figure until wash tests back it up.</p>
 
-  <h3 class="rv">What the market tells us</h3>
+ </div>
+</section>
+
+<section id="position-route" class="sub">
+ <div class="wrap">
+  <h2 class="rv sub-h">Where we sell it<small>Online first, then pop-ups, then stores.</small></h2>
+  <h3 class="rv">Route to market</h3>
+  <div class="route rv">
+    <div class="now"><b>1 · Online first</b><p>Drift's 30–45 core is the most online age group in the UK. Build the shop, the story and the fit promise here.</p></div>
+    <div><b>2 · Pop-ups</b><p>Test interest in market towns that border adventure country.</p></div>
+    <div><b>3 · Stores</b><p>Permanent shops once the best towns are proven.</p></div>
+  </div>
+  <div class="towns rv" aria-label="Target towns"><span>Ambleside</span><span>Kendal</span><span>Keswick</span><span>Settle</span><span>Hebden Bridge</span><span>Hathersage</span><span>Bakewell</span><span>Tavistock</span><span>Betws-y-Coed</span><span>Crickhowell</span><span>Aviemore</span><span>Fort William</span></div>
+
+  <details class="fold rv"><summary>The numbers behind it</summary>
   <div class="stats rv">
     <div><b>£15.6bn</b><p>UK menswear spend in 2023.</p><cite>Mintel, UK Menswear 2024</cite></div>
     <div><b>~2%</b><p>Growth a year forecast. Every Drift sale is taken from someone else.</p><cite>GlobalData, UK Menswear to 2030</cite></div>
@@ -892,20 +937,14 @@ main table tbody tr:hover{background:rgba(60,49,54,.04)}
     <div><b>Be where he already walks</b><p>Market days, outdoor events and town-centre footfall, not destination venues.</p></div>
   </div>
 
-  <h3 class="rv">Route to market</h3>
-  <div class="route rv">
-    <div class="now"><b>1 · Online first</b><p>Drift's 30–45 core is the most online age group in the UK. Build the shop, the story and the fit promise here.</p></div>
-    <div><b>2 · Pop-ups</b><p>Test interest in market towns that border adventure country.</p></div>
-    <div><b>3 · Stores</b><p>Permanent shops once the best towns are proven.</p></div>
-  </div>
-  <div class="towns rv" aria-label="Target towns"><span>Ambleside</span><span>Kendal</span><span>Keswick</span><span>Settle</span><span>Hebden Bridge</span><span>Hathersage</span><span>Bakewell</span><span>Tavistock</span><span>Betws-y-Coed</span><span>Crickhowell</span><span>Aviemore</span><span>Fort William</span></div>
-
-  <h3 class="rv">Colour in the market</h3>
+  </details>
+  <details class="fold rv"><summary>Colour in the market</summary>
   <p class="rv">Main colours on each competitor's UK website, sampled November 2026. Pick a colour family to see who owns it.</p>
   <div class="cl-f rv" role="group" aria-label="Colour family" id="clf"><button aria-pressed="true" data-f="">All</button><button aria-pressed="false" data-f="navy">Navy and blue</button><button aria-pressed="false" data-f="cream">Cream</button><button aria-pressed="false" data-f="red">Reds</button><button aria-pressed="false" data-f="green">Green</button><button aria-pressed="false" data-f="orange">Orange</button></div>
   <div class="cland rv" id="cland"></div>
   <p class="clmsg rv" id="clmsg">Navy and cream are crowded; deep green and burnt orange are open ground.</p>
   <p class="rv" style="font-size:13.5px;margin-top:10px">Web identity colours, not garment colours. Passenger and Fjällräven couldn't be sampled; Passenger is known for earthy greens, so check its palette by eye before relying on Pine as ownable.</p>
+  </details>
  </div>
 </section>
 
@@ -1263,12 +1302,6 @@ main table tbody tr:hover{background:rgba(60,49,54,.04)}
 <section id="product" class="dark" data-dark>
  <div class="wrap">
   <h2 class="rv">Product &amp; claims<small>The garment is our strongest proof. Every claim about it can be proven.</small></h2>
-  <div class="fit">
-    <div class="rv"><svg viewBox="0 0 200 200" role="img" aria-label="Relaxed tee with room between the body and the fabric"><path d="M78 22 C 88 32, 112 32, 122 22 L 150 30 L 178 68 L 160 78 L 146 62 L 148 182 C 118 186, 82 186, 52 182 L 54 62 L 40 78 L 22 68 L 50 30 Z"/><path d="M78 22 C 88 26, 112 26, 122 22" class="n"/><path class="d" d="M74 40 Q 100 34 126 40 C 132 70, 126 110, 130 182 M74 40 C 68 70, 74 110, 70 182"/><path class="e" d="M57 100 H67 M60 97 L57 100 L60 103 M64 97 L67 100 L64 103 M143 100 H133 M140 97 L143 100 L140 103 M136 97 L133 100 L136 103"/></svg><b>Flattering for all frames</b><p>Relaxed through torso and shoulders, without looking sloppy. Nothing skin-tight.</p></div>
-    <div class="rv"><svg viewBox="0 0 200 200" role="img" aria-label="Tee with its body length marked, finishing well below the waistband"><path d="M78 22 C 88 32, 112 32, 122 22 L 150 30 L 178 68 L 160 78 L 146 62 L 148 182 C 118 186, 82 186, 52 182 L 54 62 L 40 78 L 22 68 L 50 30 Z"/><path d="M78 22 C 88 26, 112 26, 122 22" class="n"/><path class="e" d="M190 24 V182 M185 24 H195 M185 182 H195"/><path class="d" d="M44 156 H156"/><text x="100" y="152" text-anchor="middle">waistband</text></svg><b>Long enough to stay put</b><p>Proper body length – no riding up when reaching, bending or carrying a pack.</p></div>
-    <div class="rv"><svg viewBox="0 0 200 200" role="img" aria-label="Tee with fabric falling straight from the shoulders"><path d="M78 22 C 88 32, 112 32, 122 22 L 150 30 L 178 68 L 160 78 L 146 62 L 148 182 C 118 186, 82 186, 52 182 L 54 62 L 40 78 L 22 68 L 50 30 Z"/><path d="M78 22 C 88 26, 112 26, 122 22" class="n"/><path class="d" d="M74 40 Q 100 34 126 40 C 132 70, 126 110, 130 182 M74 40 C 68 70, 74 110, 70 182"/><path class="l" d="M82 46 C 81 100, 80 140, 79 178 M118 46 C 119 100, 120 140, 121 178"/></svg><b>Hangs, never clings</b><p>Heavyweight fabric with a structured drape from the shoulders.</p></div>
-  </div>
-  <div class="gsm rv"><div><b>220–280</b><span>gsm · tees, combed or organic ring-spun cotton</span></div><div><b>380–450+</b><span>gsm · sweats and hoodies, loopback or brushed</span></div><div><b>£35–£130</b><span>Mid-to-high independent tier (indicative)</span></div></div>
   <h3 class="rv">Claims we can make</h3>
   <table class="rv"><thead><tr><th>Claim</th><th>Only when</th></tr></thead><tbody>
    <tr><td>“Organic cotton”</td><td>GOTS-certified fabric, certificate on file</td></tr>
@@ -1278,6 +1311,13 @@ main table tbody tr:hover{background:rgba(60,49,54,.04)}
    <tr><td>“Made to last”</td><td>Wash-tested for shape, size and colour</td></tr>
   </tbody></table>
   <p class="rv" style="margin-top:18px;font-size:15px">Never “eco-friendly”, “sustainable” or “planet-positive” on their own (UK Green Claims Code). Say what is true and specific. Until the certificates are on file, any mock-up on this page that shows one of these claims is a placeholder.</p>
+  <h3 class="rv" style="margin-top:80px">What you can feel</h3>
+  <div class="fit">
+    <div class="rv"><svg viewBox="0 0 200 200" role="img" aria-label="Relaxed tee with room between the body and the fabric"><path d="M78 22 C 88 32, 112 32, 122 22 L 150 30 L 178 68 L 160 78 L 146 62 L 148 182 C 118 186, 82 186, 52 182 L 54 62 L 40 78 L 22 68 L 50 30 Z"/><path d="M78 22 C 88 26, 112 26, 122 22" class="n"/><path class="d" d="M74 40 Q 100 34 126 40 C 132 70, 126 110, 130 182 M74 40 C 68 70, 74 110, 70 182"/><path class="e" d="M57 100 H67 M60 97 L57 100 L60 103 M64 97 L67 100 L64 103 M143 100 H133 M140 97 L143 100 L140 103 M136 97 L133 100 L136 103"/></svg><b>Flattering for all frames</b><p>Relaxed through torso and shoulders, without looking sloppy. Nothing skin-tight.</p></div>
+    <div class="rv"><svg viewBox="0 0 200 200" role="img" aria-label="Tee with its body length marked, finishing well below the waistband"><path d="M78 22 C 88 32, 112 32, 122 22 L 150 30 L 178 68 L 160 78 L 146 62 L 148 182 C 118 186, 82 186, 52 182 L 54 62 L 40 78 L 22 68 L 50 30 Z"/><path d="M78 22 C 88 26, 112 26, 122 22" class="n"/><path class="e" d="M190 24 V182 M185 24 H195 M185 182 H195"/><path class="d" d="M44 156 H156"/><text x="100" y="152" text-anchor="middle">waistband</text></svg><b>Long enough to stay put</b><p>Proper body length – no riding up when reaching, bending or carrying a pack.</p></div>
+    <div class="rv"><svg viewBox="0 0 200 200" role="img" aria-label="Tee with fabric falling straight from the shoulders"><path d="M78 22 C 88 32, 112 32, 122 22 L 150 30 L 178 68 L 160 78 L 146 62 L 148 182 C 118 186, 82 186, 52 182 L 54 62 L 40 78 L 22 68 L 50 30 Z"/><path d="M78 22 C 88 26, 112 26, 122 22" class="n"/><path class="d" d="M74 40 Q 100 34 126 40 C 132 70, 126 110, 130 182 M74 40 C 68 70, 74 110, 70 182"/><path class="l" d="M82 46 C 81 100, 80 140, 79 178 M118 46 C 119 100, 120 140, 121 178"/></svg><b>Hangs, never clings</b><p>Heavyweight fabric with a structured drape from the shoulders.</p></div>
+  </div>
+  <div class="gsm rv"><div><b>220–280</b><span>gsm · tees, combed or organic ring-spun cotton</span></div><div><b>380–450+</b><span>gsm · sweats and hoodies, loopback or brushed</span></div><div><b>£35–£130</b><span>Mid-to-high independent tier (indicative)</span></div></div>
  </div>
 </section>
 
@@ -1299,8 +1339,7 @@ main table tbody tr:hover{background:rgba(60,49,54,.04)}
   <div class="ad">
     <div class="rv"><h3 style="margin-top:0">Where the files are</h3><ul>
       <li>Logo artwork and versions<span>Logos</span></li><li>Colour Spec Sheet v1.1<span>Brand Strategy</span></li><li>Brand Guidelines (Word, interactive)<span>Brand Strategy</span></li><li>Brand Values Copy v2<span>Brand Strategy</span></li><li>T-Shirt Print &amp; Placement Rules<span>Designs</span></li><li>Visual Language do's and don'ts<span>Brand Strategy › Visual Language</span></li><li>Strategy notes 00–18<span>Strategy Notes</span></li><li>Market research, name safety<span>Market Research</span></li><li>Fonts<span>Google Fonts</span></li></ul></div>
-    <div class="rv od"><h3 style="margin-top:0">Still open</h3><ul>
-      <li>Trade mark search – UKIPO, Class 25</li><li>Confirm name story and clear-space, size proposals</li><li>One-colour vector “d.” and wordmark in Oatmeal, Soot and Pine</li><li>Final label and embroidery strike-offs</li><li>Inside-neck print or woven neck label: decide</li><li>Choose the blank; confirm print sizes on a sample in S and XL</li><li>CMYK proofs; Pantone or lab-dip for Ember and Pine</li><li>Launch capsule and signature tee spec</li><li>The one physical proof against Uniqlo: weight, fit or wash life</li><li>Field visits to target market towns; check Passenger's palette</li><li>Certifications we can claim at launch</li><li>First real photo shoot</li><li>Manifesto and taglines</li></ul></div>
+    <div class="rv od"><h3 style="margin-top:0">Still open</h3><p class="grp">Blocking artwork and production</p><ul><li>Trade mark search – UKIPO, Class 25</li><li>One-colour vector “d.” and wordmark in Oatmeal, Soot and Pine</li><li>Inside-neck print or woven neck label: decide</li><li>Choose the blank; confirm print sizes on a sample in S and XL</li><li>Final label and embroidery strike-offs</li><li>CMYK proofs; Pantone or lab-dip for Ember and Pine</li></ul><p class="grp">Before launch</p><ul><li>Launch capsule and signature tee spec</li><li>Certifications we can claim at launch</li><li>The one physical proof against Uniqlo: weight, fit or wash life</li><li>Confirm name story and clear-space, size proposals</li><li>First real photo shoot</li></ul><p class="grp">Later</p><ul><li>Manifesto and taglines</li><li>Field visits to target market towns; check Passenger’s palette</li></ul></div>
   </div>
  </div>
 </section>
