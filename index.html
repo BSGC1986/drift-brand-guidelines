@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Drift — Brand Guidelines</title>
+<link rel="icon" href="favicon/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="favicon/icon-192.png">
+<link rel="apple-touch-icon" href="favicon/apple-touch-icon.png">
+<meta name="theme-color" content="#E6DDCB">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Libre+Caslon+Text:ital,wght@0,400;1,400&family=Oswald:wght@400;500;600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -228,13 +233,14 @@ input[type=range]{width:100%;accent-color:var(--pine)}
 
 /* ---------- colour ---------- */
 .bar{display:flex;height:clamp(300px,40vw,460px);border-radius:4px;overflow:hidden;margin-top:40px}
-.sw{position:relative;flex:var(--f);display:flex;flex-direction:column;justify-content:flex-end;padding:20px;text-align:left;transition:flex .7s var(--ease);min-width:0}
+.sw{position:relative;flex:var(--f);display:flex;flex-direction:column;justify-content:flex-end;padding:20px;text-align:left;transition:flex .7s var(--ease);min-width:clamp(112px,12vw,150px)}
 .sw:hover,.sw:focus-visible{flex:calc(var(--f) * 1.7)}
 .sw h4{font-family:var(--display);font-weight:600;text-transform:uppercase;font-size:clamp(18px,2vw,30px);letter-spacing:.03em;line-height:1}
-.sw .v{font-size:13px;line-height:1.55;margin-top:8px;white-space:nowrap;overflow:hidden;opacity:.9}
+.sw .v{font-size:13px;line-height:1.55;margin-top:8px;white-space:normal;overflow-wrap:anywhere;opacity:.9}
 .sw .pc{position:absolute;top:18px;left:20px;font-family:var(--display);font-size:13px;letter-spacing:.1em}
 .sw .cp{position:absolute;top:16px;right:16px;font-size:11.5px;font-family:var(--display);letter-spacing:.1em;text-transform:uppercase;opacity:0;transition:opacity .3s}
 .sw:hover .cp{opacity:.8}
+@media (max-width:860px){.sw{padding-top:46px;min-width:0}}
 .fmt{display:flex;gap:6px;margin-top:16px}
 .fmt button{font-family:var(--display);letter-spacing:.12em;text-transform:uppercase;font-size:12px;padding:6px 12px;border-radius:3px;border:1px solid var(--line)}
 .fmt button[aria-pressed=true]{background:var(--soot);color:var(--paper);border-color:var(--soot)}
@@ -1008,7 +1014,7 @@ input[type=range]{width:100%;accent-color:var(--pine)}
 <!-- 8 VOICE -->
 <section id="voice">
  <div class="wrap">
-  <h2 class="rv">Tone of voice<small>A well-travelled friend who knows the best quiet spot along the coast.</small></h2>
+  <h2 class="rv">Tone of voice<small>A well-travelled friend who knows the best quiet spot, wherever you are.</small></h2>
   <div class="vol rv">
     <div class="line" id="vline">Pull up a chair.</div>
     <p class="when" id="vwhen">Core voice – the default for everything.</p>
@@ -1234,7 +1240,7 @@ input[type=range]{width:100%;accent-color:var(--pine)}
    <tr><td>“260gsm”</td><td>Mill specification on file; checked after washing</td></tr>
    <tr><td>“Made to last”</td><td>Wash-tested for shape, size and colour</td></tr>
   </tbody></table>
-  <p class="rv" style="margin-top:18px;font-size:15px">Never “eco-friendly”, “sustainable” or “planet-positive” on their own (UK Green Claims Code). Say what is true and specific.</p>
+  <p class="rv" style="margin-top:18px;font-size:15px">Never “eco-friendly”, “sustainable” or “planet-positive” on their own (UK Green Claims Code). Say what is true and specific. Until the certificates are on file, any mock-up on this page that shows one of these claims is a placeholder.</p>
  </div>
 </section>
 
@@ -1255,9 +1261,9 @@ input[type=range]{width:100%;accent-color:var(--pine)}
   <h2 class="rv">Assets<small>Master files live in the Drift Clothing shared folder.</small></h2>
   <div class="ad">
     <div class="rv"><h3 style="margin-top:0">Where the files are</h3><ul>
-      <li>Logo artwork and versions<span>Logos</span></li><li>Colour Spec Sheet v1.1<span>Brand Strategy</span></li><li>Brand Guidelines v1.0 (Word)<span>Brand Strategy</span></li><li>Visual Language do's and don'ts<span>Brand Strategy › Visual Language</span></li><li>Strategy notes 00–18<span>Strategy Notes</span></li><li>Market research, name safety<span>Market Research</span></li><li>Fonts<span>Google Fonts</span></li></ul></div>
+      <li>Logo artwork and versions<span>Logos</span></li><li>Colour Spec Sheet v1.1<span>Brand Strategy</span></li><li>Brand Guidelines (Word, interactive)<span>Brand Strategy</span></li><li>Brand Values Copy v2<span>Brand Strategy</span></li><li>T-Shirt Print &amp; Placement Rules<span>Designs</span></li><li>Visual Language do's and don'ts<span>Brand Strategy › Visual Language</span></li><li>Strategy notes 00–18<span>Strategy Notes</span></li><li>Market research, name safety<span>Market Research</span></li><li>Fonts<span>Google Fonts</span></li></ul></div>
     <div class="rv od"><h3 style="margin-top:0">Still open</h3><ul>
-      <li>Trade mark search – UKIPO, Class 25</li><li>Confirm name story and clear-space, size proposals</li><li>Final vector artwork, label and embroidery strike-offs</li><li>CMYK proofs; Pantone or lab-dip for Ember and Pine</li><li>Launch capsule and signature tee spec</li><li>The one physical proof against Uniqlo: weight, fit or wash life</li><li>Field visits to target market towns; check Passenger's palette</li><li>Certifications we can claim at launch</li><li>First real photo shoot</li><li>Manifesto and taglines</li></ul></div>
+      <li>Trade mark search – UKIPO, Class 25</li><li>Confirm name story and clear-space, size proposals</li><li>One-colour vector “d.” and wordmark in Oatmeal, Soot and Pine</li><li>Final label and embroidery strike-offs</li><li>Inside-neck print or woven neck label: decide</li><li>Choose the blank; confirm print sizes on a sample in S and XL</li><li>CMYK proofs; Pantone or lab-dip for Ember and Pine</li><li>Launch capsule and signature tee spec</li><li>The one physical proof against Uniqlo: weight, fit or wash life</li><li>Field visits to target market towns; check Passenger's palette</li><li>Certifications we can claim at launch</li><li>First real photo shoot</li><li>Manifesto and taglines</li></ul></div>
   </div>
  </div>
 </section>
