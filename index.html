@@ -33,7 +33,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .rail{position:fixed;inset:0 auto 0 0;width:var(--rail);padding:28px 22px;display:flex;flex-direction:column;gap:26px;z-index:20;background:var(--oat);border-right:1px solid var(--line);transition:background .6s var(--ease),color .6s var(--ease),border-color .6s}
 .rail .mark{width:92px}
 .rail .mark img{width:100%}
-.rail nav ol{list-style:none;display:flex;flex-direction:column;gap:2px;counter-reset:n}
+.rail nav{overflow-y:auto;min-height:0}.rail nav ol{list-style:none;display:flex;flex-direction:column;gap:2px;counter-reset:n}
 .rail nav a{display:flex;gap:10px;align-items:baseline;padding:5px 8px;border-radius:3px;text-decoration:none;color:var(--body);font-family:var(--display);font-weight:400;letter-spacing:.09em;text-transform:uppercase;font-size:12.5px;transition:color .3s,background .3s}
 .rail nav a span{font-variant-numeric:tabular-nums;color:var(--mist-text);width:18px;font-size:12px}
 .rail nav a:hover{background:rgba(60,49,54,.06);color:var(--soot)}
@@ -443,6 +443,106 @@ input[type=range]{width:100%;accent-color:var(--pine)}
 .close h2{color:var(--paper);font-family:var(--serif);font-weight:300;text-transform:none;font-style:italic;letter-spacing:0;font-size:clamp(40px,6vw,84px);margin:0}
 .close p{color:rgba(230,221,203,.8);font-size:14px}
 
+
+/* ---------- positioning ---------- */
+.gapq{font-family:var(--serif);font-weight:300;font-size:clamp(24px,2.6vw,36px);line-height:1.3;max-width:30ch;color:var(--soot);margin:10px 0 26px}
+.closures{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line);margin-top:10px}
+.closures div{padding:16px 18px 16px 0;border-bottom:1px solid var(--line)}
+.closures b{display:block;font-family:var(--display);font-weight:600;font-size:clamp(30px,3vw,42px);line-height:1;color:var(--soot);font-variant-numeric:tabular-nums}
+.closures span{font-size:13.5px;color:var(--body)}
+.mapwrap{display:grid;grid-template-columns:1fr 290px;gap:24px;margin-top:20px}
+.lens{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.lens button{font-family:var(--display);letter-spacing:.1em;text-transform:uppercase;font-size:12.5px;padding:8px 14px;border-radius:30px;border:1px solid var(--line)}
+.lens button[aria-pressed=true]{background:var(--soot);color:var(--paper);border-color:var(--soot)}
+.map{position:relative;aspect-ratio:16/11;border:1px solid var(--line);border-radius:4px;background:var(--oat);overflow:hidden}
+.map .ax{position:absolute;background:var(--line)}
+.map .ax.h{left:0;right:0;top:50%;height:1px}.map .ax.v{top:0;bottom:0;left:50%;width:1px}
+.map .al{position:absolute;font-family:var(--display);text-transform:uppercase;letter-spacing:.14em;font-size:11px;color:var(--body);background:var(--oat);padding:2px 6px}
+.map .zone{position:absolute;border:1.5px dashed var(--pine);border-radius:50%;transition:all 1s var(--ease);pointer-events:none}
+.map .zone span{position:absolute;left:50%;bottom:-13px;transform:translateX(-50%);white-space:nowrap;font-family:var(--hand);font-size:22px;color:var(--pine);background:var(--oat);padding:0 6px;line-height:1}
+.dot{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:6px;transition:left 1s var(--ease),top 1s var(--ease),opacity .4s;white-space:nowrap;padding:3px;border-radius:20px}
+.dot i{width:12px;height:12px;border-radius:50%;background:var(--mist);flex:none;border:1.5px solid var(--oat)}
+.dot[data-g=tech] i{background:var(--soot)}
+.dot[data-g=heritage] i{background:var(--pine)}
+.dot[data-g=coastal] i{background:var(--paper);border-color:var(--soot)}
+.dot[data-g=mass] i{background:var(--mist)}
+.dot span{font-size:12.5px;color:var(--soot)}
+.dot.drift i{width:18px;height:18px;background:var(--ember);border:2px solid var(--paper)}
+.dot.drift span{font-family:var(--display);font-weight:600;text-transform:uppercase;letter-spacing:.1em;font-size:14px}
+.dot.on span{font-weight:600}
+.dot:hover,.dot.on{z-index:3;background:rgba(251,246,236,.9)}
+.mapside{display:flex;flex-direction:column;gap:16px}
+.legend{display:grid;gap:8px;font-size:13.5px}
+.legend div{display:flex;align-items:center;gap:10px}
+.legend i{width:12px;height:12px;border-radius:50%;flex:none}
+.info{border-radius:4px;background:var(--paper);border:1px solid var(--line);padding:18px;min-height:170px}
+.info b{font-family:var(--display);font-weight:500;text-transform:uppercase;letter-spacing:.06em;font-size:18px;display:block}
+.info .g{font-size:12px;font-family:var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--mist-text);display:block;margin:2px 0 8px}
+.info p{font-size:14.5px}
+.arche{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:10px}
+.arche div{border-radius:4px;padding:22px;border:1px solid var(--line);background:var(--oat);display:flex;flex-direction:column;gap:10px}
+.arche div.mine{background:var(--pine);color:var(--oat);border-color:var(--pine)}
+.arche div.mine p{color:rgba(230,221,203,.88)}
+.arche .st{font-family:var(--display);text-transform:uppercase;letter-spacing:.16em;font-size:11.5px;color:var(--mist-text)}
+.arche .mine .st{color:var(--ember-light)}
+.arche h4{font-family:var(--display);font-weight:500;text-transform:uppercase;letter-spacing:.04em;font-size:20px;line-height:1.1}
+.arche p{font-size:14.5px}
+.rivals{display:grid;grid-template-columns:220px 1fr;gap:0;border:1px solid var(--line);border-radius:4px;overflow:hidden;margin-top:10px;background:var(--oat)}
+.rivals [role=tablist]{display:flex;flex-direction:column;border-right:1px solid var(--line)}
+.rivals [role=tab]{text-align:left;padding:18px 20px;font-family:var(--display);text-transform:uppercase;letter-spacing:.08em;font-size:15px;border-bottom:1px solid var(--line);color:var(--body);transition:background .3s,color .3s}
+.rivals [role=tab][aria-selected=true]{background:var(--pine);color:var(--paper)}
+.rivals [role=tab] small{display:block;font-family:var(--sans);text-transform:none;letter-spacing:0;font-size:12.5px;opacity:.8;margin-top:2px}
+.rp{display:none;padding:28px;grid-template-columns:1fr 1fr;gap:28px}
+.rp.on{display:grid;animation:fadeUp .6s var(--ease)}
+.rp .k{font-family:var(--display);text-transform:uppercase;letter-spacing:.14em;font-size:11.5px;color:var(--mist-text);display:block;margin-bottom:8px}
+.rp .ans .k{color:var(--ember-text)}
+.rp p{font-size:16px}
+.ladder{position:relative;height:140px;margin:10px 0 0}
+.ladder .track{position:absolute;left:0;right:0;top:58px;height:2px;background:var(--soot)}
+.ladder .tick{position:absolute;top:51px;transform:translateX(-50%);text-align:center;width:150px}
+.ladder .tick i{display:block;width:14px;height:14px;border-radius:50%;background:var(--mist);margin:0 auto 10px;border:2px solid var(--paper)}
+.ladder .tick b{display:block;font-family:var(--display);font-weight:600;font-size:22px;line-height:1;color:var(--soot)}
+.ladder .tick span{font-size:12.5px;color:var(--body);display:block}
+.ladder .tick.d{top:49px}.ladder .tick.d i{background:var(--pine);width:18px;height:18px}.ladder .tick.d b{font-size:28px}
+.ladder .lab{position:absolute;top:70px;font-family:var(--display);text-transform:uppercase;letter-spacing:.14em;font-size:11px;color:var(--body)}
+.cpw{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:28px;align-items:stretch}
+.cpw .c{border-radius:4px;border:1px solid var(--line);background:var(--oat);padding:20px;display:flex;flex-direction:column;gap:10px}
+.cpw .c.dr{background:var(--pine);color:var(--oat);border-color:var(--pine)}
+.cpw .c h4{font-family:var(--display);font-weight:500;text-transform:uppercase;letter-spacing:.06em;font-size:17px}
+.cpw label{font-size:13.5px;display:flex;justify-content:space-between;gap:10px}
+.cpw .c.dr label{color:rgba(230,221,203,.88)}
+.cpw .c.dr input{accent-color:var(--oat)}
+.cpw .out{display:flex;flex-direction:column;justify-content:center;gap:6px;border-radius:4px;padding:20px;background:var(--paper);border:1px solid var(--line)}
+.cpw .out b{font-family:var(--display);font-weight:600;font-size:clamp(34px,3.4vw,48px);line-height:1;font-variant-numeric:tabular-nums}
+.cpw .out p{font-size:14.5px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1.5px solid var(--soot);margin-top:10px}
+.stats div{padding:20px 22px 20px 0;border-bottom:1px solid var(--line)}
+.stats b{display:block;font-family:var(--display);font-weight:600;font-size:clamp(34px,3.6vw,52px);line-height:1;color:var(--soot);font-variant-numeric:tabular-nums}
+.stats p{font-size:14.5px;margin-top:6px}
+.stats cite{display:block;font-style:normal;font-size:12px;color:var(--mist-text);margin-top:6px}
+.route{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:14px;counter-reset:r}
+.route>div{position:relative;padding:24px 24px 24px 0;border-top:2px solid var(--soot)}
+.route>div::before{content:"";position:absolute;top:-8px;left:0;width:14px;height:14px;border-radius:50%;background:var(--paper);border:2px solid var(--soot)}
+.route>div.now::before{background:var(--pine);border-color:var(--pine)}
+.route b{font-family:var(--display);font-weight:500;text-transform:uppercase;letter-spacing:.06em;font-size:19px;display:block;margin-bottom:6px}
+.route p{font-size:14.5px}
+.towns{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.towns span{font-size:13.5px;border:1px solid var(--line);border-radius:30px;padding:6px 13px;background:var(--oat)}
+.cl-f{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 18px}
+.cl-f button{font-family:var(--display);letter-spacing:.1em;text-transform:uppercase;font-size:12.5px;padding:8px 14px;border-radius:30px;border:1px solid var(--line)}
+.cl-f button[aria-pressed=true]{background:var(--soot);color:var(--paper);border-color:var(--soot)}
+.cland{display:grid;gap:8px}
+.cland .row{display:grid;grid-template-columns:120px 1fr;gap:14px;align-items:center}
+.cland .row.me{padding-bottom:12px;margin-bottom:4px;border-bottom:1px solid var(--line)}
+.cland .row b{font-family:var(--display);font-weight:500;text-transform:uppercase;letter-spacing:.08em;font-size:13px}
+.cland .sws{display:flex;gap:6px;flex-wrap:wrap}
+.cland .sws i{width:56px;height:30px;border-radius:3px;border:1px solid rgba(60,49,54,.12);transition:opacity .4s,transform .4s var(--ease)}
+.cland.filt .sws i{opacity:.12}
+.cland.filt .sws i.hit{opacity:1;transform:scale(1.08)}
+.clmsg{font-family:var(--serif);font-size:clamp(20px,2vw,26px);font-weight:300;margin-top:20px;min-height:1.4em;color:var(--soot)}
+@media (max-width:1100px){.mapwrap{grid-template-columns:1fr}.closures,.stats{grid-template-columns:1fr 1fr}}
+@media (max-width:860px){.arche,.cpw,.route,.rp.on{grid-template-columns:1fr}.rivals{grid-template-columns:1fr}.rivals [role=tablist]{flex-direction:row;overflow-x:auto;border-right:0}.rivals [role=tab]{flex:none;border-right:1px solid var(--line)}.map{aspect-ratio:4/5}.dot span{font-size:11px}.dot:not(.drift):not(.on) span{display:none}.ladder .tick{width:96px}.ladder .tick b{font-size:17px}.cland .row{grid-template-columns:1fr;gap:6px}.cland .sws i{width:44px}}
+
 /* ---------- responsive ---------- */
 @media (max-width:1100px){
   .lab,.dtest{grid-template-columns:1fr}.verdict{position:static}
@@ -479,20 +579,21 @@ input[type=range]{width:100%;accent-color:var(--pine)}
     <li><a href="#story"><span>01</span>Brand story</a></li>
     <li><a href="#values"><span>02</span>Values</a></li>
     <li><a href="#audience"><span>03</span>Who we're for</a></li>
-    <li><a href="#direction"><span>04</span>Creative direction</a></li>
-    <li><a href="#logo"><span>05</span>Logo</a></li>
-    <li><a href="#colour"><span>06</span>Colour</a></li>
-    <li><a href="#type"><span>07</span>Typography</a></li>
-    <li><a href="#voice"><span>08</span>Tone of voice</a></li>
-    <li><a href="#photography"><span>09</span>Photography</a></li>
-    <li><a href="#texture"><span>10</span>Texture</a></li>
-    <li><a href="#devices"><span>11</span>Graphic devices</a></li>
-    <li><a href="#applications"><span>12</span>Applications</a></li>
-    <li><a href="#product"><span>13</span>Product &amp; claims</a></li>
-    <li><a href="#test"><span>14</span>The Drift Test</a></li>
-    <li><a href="#assets"><span>15</span>Assets</a></li>
+    <li><a href="#position"><span>04</span>Market positioning</a></li>
+    <li><a href="#direction"><span>05</span>Creative direction</a></li>
+    <li><a href="#logo"><span>06</span>Logo</a></li>
+    <li><a href="#colour"><span>07</span>Colour</a></li>
+    <li><a href="#type"><span>08</span>Typography</a></li>
+    <li><a href="#voice"><span>09</span>Tone of voice</a></li>
+    <li><a href="#photography"><span>10</span>Photography</a></li>
+    <li><a href="#texture"><span>11</span>Texture</a></li>
+    <li><a href="#devices"><span>12</span>Graphic devices</a></li>
+    <li><a href="#applications"><span>13</span>Applications</a></li>
+    <li><a href="#product"><span>14</span>Product &amp; claims</a></li>
+    <li><a href="#test"><span>15</span>The Drift Test</a></li>
+    <li><a href="#assets"><span>16</span>Assets</a></li>
   </ol></nav>
-  <div class="meta"><div class="prog"><i></i></div>Brand guidelines v1.0 draft<br>29 November 2026</div>
+  <div class="meta"><div class="prog"><i></i></div>Brand guidelines v1.1 draft<br>1 December 2026</div>
 </aside>
 
 <main>
@@ -503,7 +604,7 @@ input[type=range]{width:100%;accent-color:var(--pine)}
     <h1 class="wm" aria-label="drift"><img class="l" src="logo/wm-letters-oat.png" alt=""><img class="a" src="logo/wm-accent.png" alt=""></h1>
     <p class="lede">Heavyweight clothing for the warmth you share, out there and back home.</p>
   </div>
-  <div class="fn label"><span>Brand guidelines · v1.0 draft</span><a href="#story">Pull up a chair<span class="cue"></span></a></div>
+  <div class="fn label"><span>Brand guidelines · v1.1 draft</span><a href="#story">Pull up a chair<span class="cue"></span></a></div>
 </section>
 
 <!-- 1 STORY -->
@@ -548,8 +649,9 @@ input[type=range]{width:100%;accent-color:var(--pine)}
  <div class="wrap aud">
   <div>
    <h2 class="rv">Who we're for<small>Adventurous, outdoor-loving adults who pay for what they can feel.</small></h2>
-   <div class="facts rv"><div><b class="num">25–40</b><span>Age, core 28–38</span></div><div><b>UK</b><span>At launch, with a global feel</span></div><div><b>Male-first</b><span>Fit blocks, natural crossover</span></div></div>
+   <div class="facts rv"><div><b class="num">25–55</b><span>Age, focused on 30–45</span></div><div><b>UK</b><span>At launch, with a global feel</span></div><div><b>Male-first</b><span>Fit blocks, natural crossover</span></div></div>
    <p class="rv">Urban professionals escaping at weekends, coastal dwellers, van-lifers and rural walkers. Thoughtful, curious, grounded. Intelligent without being academic; practical without being simplistic.</p>
+   <p class="rv" style="margin-top:14px">Drift wants to win back the men who used to shop at Burton, and the men who buy from sportswear stores or supermarkets because they feel they have no other option.</p>
    <table class="rv" style="margin-top:30px"><thead><tr><th>They are…</th><th>So Drift…</th></tr></thead><tbody>
     <tr><td>Adventurous, a little nomadic</td><td>Shows road trips, camping, surfing, wild swimming, walking</td></tr>
     <tr><td>Slightly sporty, never gym-bro</td><td>Talks ease of movement, never compression or performance</td></tr>
@@ -563,7 +665,120 @@ input[type=range]{width:100%;accent-color:var(--pine)}
  </div>
 </section>
 
-<!-- 4 DIRECTION -->
+<!-- 4 POSITIONING -->
+<section id="position" class="paper">
+ <div class="wrap">
+  <h2 class="rv">Market positioning<small>The quiet sweet spot between technical kit and seaside novelty.</small></h2>
+  <p class="lede rv" style="max-width:44ch">For adventurous, outdoor-loving adults who value substance over flash, Drift makes heavyweight, subtly branded clothing from ethically sourced natural fabrics – comfortable, flattering and built to last for years.</p>
+
+  <h3 class="rv">The gap we're filling</h3>
+  <p class="gapq rv">Mid-priced, branded everyday casualwear for men who don't want sportswear, tailoring or fast fashion – outside London and the big cities.</p>
+  <p class="rv">That space used to belong to Burton, Austin Reed, department-store menswear floors and the lifestyle chains. Most of them have gone, and the new entrants are heading for the biggest cities.</p>
+  <div class="closures rv">
+    <div><b>444</b><span>Arcadia stores closed, 2020–21, including every Burton</span></div>
+    <div><b>120</b><span>Austin Reed shops closed, 2016</span></div>
+    <div><b>83%</b><span>of UK department stores lost in five years</span></div>
+    <div><b>46</b><span>Ted Baker UK stores closed, 2024</span></div>
+  </div>
+
+  <h3 class="rv">Positioning map</h3>
+  <p class="rv">Switch the lens to see where Drift sits. Tap a brand for our read on it.</p>
+  <div class="lens rv" role="group" aria-label="Map lens"><button aria-pressed="true" data-l="0">Price × volume</button><button aria-pressed="false" data-l="1">Everyday × technical</button></div>
+  <div class="mapwrap rv">
+    <div class="map" id="map">
+      <div class="ax h"></div><div class="ax v"></div>
+      <div class="zone" id="zone"><span>the quiet sweet spot</span></div>
+      <span class="al" id="al-t" style="top:10px;left:50%;transform:translateX(-50%)"></span>
+      <span class="al" id="al-b" style="bottom:10px;left:50%;transform:translateX(-50%)"></span>
+      <span class="al" id="al-l" style="left:10px;top:50%;transform:translateY(-50%)"></span>
+      <span class="al" id="al-r" style="right:10px;top:50%;transform:translateY(-50%)"></span>
+    </div>
+    <div class="mapside">
+      <div class="legend"><div><i style="background:var(--ember)"></i>Drift</div><div><i style="background:var(--pine)"></i>Heritage, circular and trail utility</div><div><i style="background:var(--soot)"></i>Alpine and technical</div><div><i style="background:var(--paper);border:1.5px solid var(--soot)"></i>Coastal, family and value</div><div><i style="background:var(--mist)"></i>High street and mass market</div></div>
+      <div class="info" id="info" aria-live="polite"></div>
+      <p style="font-size:12.5px">Positions are our reading of each brand, not measured data.</p>
+    </div>
+  </div>
+
+  <h3 class="rv">Three archetypes</h3>
+  <div class="arche rv">
+    <div><span class="st">Avoid</span><h4>Alpine and technical</h4><p>Patagonia, Rab, Montane, Decathlon. Heavy R&amp;D, high minimums, summit imagery.</p></div>
+    <div class="mine"><span class="st">Where Drift fits</span><h4>Heritage, circular and trail utility</h4><p>Fjällräven, Rapanui, Passenger, Craghoppers. A material story, timeless product, honest making.</p></div>
+    <div><span class="st">Avoid</span><h4>Coastal, family and value</h4><p>FatFace, Animal, Saltrock, Weird Fish, Regatta, Trespass. Loud prints and constant discounting.</p></div>
+  </div>
+
+  <h3 class="rv">Against the closest rivals</h3>
+  <div class="rivals rv">
+    <div role="tablist" aria-label="Rivals" id="rtabs">
+      <button role="tab" aria-selected="true" aria-controls="rp0" id="rt0">Passenger<small>Closest in values</small></button>
+      <button role="tab" aria-selected="false" aria-controls="rp1" id="rt1" tabindex="-1">Finisterre<small>Coastal challenger</small></button>
+      <button role="tab" aria-selected="false" aria-controls="rp2" id="rt2" tabindex="-1">Uniqlo<small>Owns quality basics</small></button>
+      <button role="tab" aria-selected="false" aria-controls="rp3" id="rt3" tabindex="-1">Annarr<small>The warning</small></button>
+    </div>
+    <div class="rp on" role="tabpanel" id="rp0" aria-labelledby="rt0"><div><span class="k">What they own</span><p>Van-life escapism, earthy tones and subtle branding for 25–45s. Big investment behind them, but they sell mostly online and through wholesale.</p></div><div class="ans"><span class="k">Drift's answer</span><p>Fit you can feel, and warmth that's shared at home as well as out there. Plus a physical presence in inland market towns.</p></div></div>
+    <div class="rp" role="tabpanel" id="rp1" aria-labelledby="rt1" hidden><div><span class="k">What they own</span><p>Cold-water, coastal heritage, about 14 stores mostly in the South West, and a navy-and-sand look.</p></div><div class="ans"><span class="k">Drift's answer</span><p>Hills, lakes and market towns rather than the coast. Green and Ember rather than navy and sand.</p></div></div>
+    <div class="rp" role="tabpanel" id="rp2" aria-labelledby="rt2" hidden><div><span class="k">What they own</span><p>“Quality basics” at £15–20 a tee. Plain, simple Japanese elegance; a narrow, slightly formal men's range. Now opening in regional cities.</p></div><div class="ans"><span class="k">Drift's answer</span><p>Curated, hand-drawn design and a warmer, casual outdoor character, on heavier cloth. <span class="prop">Open</span> We still need one physical proof – weight, fit or wash life – a man can feel at first touch.</p></div></div>
+    <div class="rp" role="tabpanel" id="rp3" aria-labelledby="rt3" hidden><div><span class="k">What happened</span><p>Bestseller is closing its premium menswear label Annarr after three years. Its organic cotton tees started at £35 – Drift's exact price.</p></div><div class="ans"><span class="k">The lesson</span><p>A better tee alone doesn't win. Drift needs the lifestyle story and a physical presence, not just the product.</p></div></div>
+  </div>
+
+  <h3 class="rv">Price ladder <span class="prop">Indicative</span></h3>
+  <div class="ladder rv" aria-label="Tee prices from Uniqlo to premium basics">
+    <div class="track"></div>
+    <div class="tick" style="left:12%"><i></i><b>£15–20</b><span>Uniqlo tee</span></div>
+    <div class="tick d" style="left:42%"><i></i><b>£35–45</b><span>Drift tee</span></div>
+    <div class="tick" style="left:86%"><i></i><b>£75+</b><span>Premium basics</span></div>
+  </div>
+  <table class="rv" style="margin-top:20px"><thead><tr><th>Product</th><th>Price</th></tr></thead><tbody>
+   <tr><td>Heavyweight graphic and pocket tees</td><td class="num">£35–45</td></tr>
+   <tr><td>Long-sleeve tees and heavy polos</td><td class="num">£45–55</td></tr>
+   <tr><td>Heavyweight sweatshirts and hoodies</td><td class="num">£75–95</td></tr>
+   <tr><td>Overshirts and workwear layers</td><td class="num">£95–130</td></tr>
+  </tbody></table>
+  <p class="rv" style="margin-top:12px;font-size:14.5px">Mid-to-high independent tier: above FatFace and Saltrock, alongside Passenger and Finisterre. Test the tee price against real unit costs before launch.</p>
+
+  <h3 class="rv">Cost per wear</h3>
+  <p class="rv">Durability is the reason to buy, so the price is explained per wear. Move the sliders to try it.</p>
+  <div class="cpw rv">
+    <div class="c"><h4>Everyday tee</h4><label for="p1">Price <span id="p1o">£18</span></label><input type="range" id="p1" min="5" max="40" value="18"><label for="w1">Wears before it's done <span id="w1o">40</span></label><input type="range" id="w1" min="10" max="300" step="5" value="40"></div>
+    <div class="c dr"><h4>Drift tee</h4><label for="p2">Price <span id="p2o">£38</span></label><input type="range" id="p2" min="25" max="60" value="38"><label for="w2">Wears before it's done <span id="w2o">150</span></label><input type="range" id="w2" min="10" max="300" step="5" value="150"></div>
+    <div class="out" aria-live="polite"><span class="label">Cost per wear</span><b id="cpwo">45p vs 25p</b><p id="cpwm"></p></div>
+  </div>
+  <p class="rv" style="margin-top:10px;font-size:13.5px">Illustrative numbers. Don't publish a wear-life figure until wash tests back it up.</p>
+
+  <h3 class="rv">What the market tells us</h3>
+  <div class="stats rv">
+    <div><b>£15.6bn</b><p>UK menswear spend in 2023.</p><cite>Mintel, UK Menswear 2024</cite></div>
+    <div><b>~2%</b><p>Growth a year forecast. Every Drift sale is taken from someone else.</p><cite>GlobalData, UK Menswear to 2030</cite></div>
+    <div><b>70%</b><p>Of men say they'll spend more on quality clothes that last.</p><cite>Mintel</cite></div>
+    <div><b>7 in 10</b><p>UK adults now think about cost per wear.</p><cite>Just Style, 2026</cite></div>
+    <div><b>41%</b><p>Name fit as the most important thing when trying clothes on.</p><cite>JD Sports survey</cite></div>
+    <div><b>12%</b><p>Chose the most ethical option regardless of cost.</p><cite>OnePoll for Zero100, 2026</cite></div>
+  </div>
+  <div class="rule rv" style="margin-top:28px">
+    <div><b>Lead with cost per wear</b><p>Durability is the reason to buy. Organic cotton and ethical making are the proof, not the headline.</p></div>
+    <div><b>Make fit a promise</b><p>Publish garment measurements in centimetres. Keep the same fit block across every drop.</p></div>
+    <div><b>Justify the price at first touch</b><p>It's a share game, so the reason has to be felt in the hand, not explained later.</p></div>
+    <div><b>Be where he already walks</b><p>Market days, outdoor events and town-centre footfall, not destination venues.</p></div>
+  </div>
+
+  <h3 class="rv">Route to market</h3>
+  <div class="route rv">
+    <div class="now"><b>1 · Online first</b><p>Drift's 30–45 core is the most online age group in the UK. Build the shop, the story and the fit promise here.</p></div>
+    <div><b>2 · Pop-ups</b><p>Test interest in market towns that border adventure country.</p></div>
+    <div><b>3 · Stores</b><p>Permanent shops once the best towns are proven.</p></div>
+  </div>
+  <div class="towns rv" aria-label="Target towns"><span>Ambleside</span><span>Kendal</span><span>Keswick</span><span>Settle</span><span>Hebden Bridge</span><span>Hathersage</span><span>Bakewell</span><span>Tavistock</span><span>Betws-y-Coed</span><span>Crickhowell</span><span>Aviemore</span><span>Fort William</span></div>
+
+  <h3 class="rv">Colour in the market</h3>
+  <p class="rv">Main colours on each competitor's UK website, sampled November 2026. Pick a colour family to see who owns it.</p>
+  <div class="cl-f rv" role="group" aria-label="Colour family" id="clf"><button aria-pressed="true" data-f="">All</button><button aria-pressed="false" data-f="navy">Navy and blue</button><button aria-pressed="false" data-f="cream">Cream</button><button aria-pressed="false" data-f="red">Reds</button><button aria-pressed="false" data-f="green">Green</button><button aria-pressed="false" data-f="orange">Orange</button></div>
+  <div class="cland rv" id="cland"></div>
+  <p class="clmsg rv" id="clmsg">Navy and cream are crowded; deep green and burnt orange are open ground.</p>
+  <p class="rv" style="font-size:13.5px;margin-top:10px">Web identity colours, not garment colours. Passenger and Fjällräven couldn't be sampled; Passenger is known for earthy greens, so check its palette by eye before relying on Pine as ownable.</p>
+ </div>
+</section>
+
+<!-- 5 DIRECTION -->
 <section id="direction" class="dark moods" data-m="0" data-dark>
  <div class="wrap">
   <h2 class="rv">Creative direction<small>Shared warmth, out there and at home.</small></h2>
@@ -847,14 +1062,14 @@ input[type=range]{width:100%;accent-color:var(--pine)}
     <div class="rv"><h3 style="margin-top:0">Where the files are</h3><ul>
       <li>Logo artwork and versions<span>Logos</span></li><li>Colour Spec Sheet v1.1<span>Brand Strategy</span></li><li>Brand Guidelines v1.0 (Word)<span>Brand Strategy</span></li><li>Visual Language do's and don'ts<span>Brand Strategy › Visual Language</span></li><li>Strategy notes 00–18<span>Strategy Notes</span></li><li>Market research, name safety<span>Market Research</span></li><li>Fonts<span>Google Fonts</span></li></ul></div>
     <div class="rv od"><h3 style="margin-top:0">Still open</h3><ul>
-      <li>Trade mark search – UKIPO, Class 25</li><li>Confirm name story and clear-space, size proposals</li><li>Final vector artwork, label and embroidery strike-offs</li><li>CMYK proofs; Pantone or lab-dip for Ember and Pine</li><li>Launch capsule and signature tee spec</li><li>Certifications we can claim at launch</li><li>First real photo shoot</li><li>Manifesto and taglines</li></ul></div>
+      <li>Trade mark search – UKIPO, Class 25</li><li>Confirm name story and clear-space, size proposals</li><li>Final vector artwork, label and embroidery strike-offs</li><li>CMYK proofs; Pantone or lab-dip for Ember and Pine</li><li>Launch capsule and signature tee spec</li><li>The one physical proof against Uniqlo: weight, fit or wash life</li><li>Field visits to target market towns; check Passenger's palette</li><li>Certifications we can claim at launch</li><li>First real photo shoot</li><li>Manifesto and taglines</li></ul></div>
   </div>
  </div>
 </section>
 
 <section class="close grain dk" data-dark>
   <div class="bg" role="img" aria-label="A lantern lit on a wooden table"></div>
-  <div class="in rv"><img src="logo/wordmark-oat.png" alt="drift"><h2>Pull up a chair.</h2><p>Drift brand guidelines · v1.0 draft · 29 November 2026</p></div>
+  <div class="in rv"><img src="logo/wordmark-oat.png" alt="drift"><h2>Pull up a chair.</h2><p>Drift brand guidelines · v1.1 draft · 1 December 2026</p></div>
 </section>
 </main>
 
@@ -984,6 +1199,59 @@ $('#qs').innerHTML=Q.map((q,i)=>`<label class="q"><input type="checkbox"><span c
 function qc(){const n=$$('#qs input:checked').length;$('#qc').textContent=n;$('#qbar').style.width=n/7*100+'%';const ok=n===7;$('#verdict').classList.toggle('ok',ok);
 $('#qm').textContent=ok?'It’s ready. Send it out.':n===0?'Work through each question. If any answer is no, fix it first.':(7-n)+' to go. Fix anything that’s a no.'}
 $$('#qs input').forEach(i=>i.onchange=qc);$('#qr').onclick=()=>{$$('#qs input').forEach(i=>i.checked=false);qc()};
+
+/* positioning map */
+const MB=[['Drift','drift',[56,80],[40,62],'Quiet, heavyweight and mid-to-high priced: an outdoor brand with comfort in mind. Inland market towns, not the coast.'],
+['Primark','mass',[6,40],[8,6],'The price anchor men compare against. Not a competitor on quality.'],
+['Uniqlo','mass',[20,80],[10,20],'Owns quality basics in most men’s minds, and is cheaper. Quiet, but plain and slightly formal.'],
+['M&S','mass',[26,64],[16,30],'The retailer men use most. Classic styles and value for money.'],
+['Next','mass',[32,48],[20,34],'Outperforming the market, and now owns FatFace.'],
+['FatFace','coastal',[42,38],[32,38],'Coastal and family. Around 180 UK stores, owned by Next.'],
+['Weird Fish','coastal',[36,20],[34,34],'Loud prints, coastal humour, 40+ stores.'],
+['Saltrock','coastal',[28,12],[40,26],'Seaside novelty: what Drift is not.'],
+['Regatta','coastal',[18,28],[62,14],'Value outdoor. Technical-looking at a low price.'],
+['Rapanui','heritage',[38,58],[24,50],'Circular GOTS cotton and print on demand. The benchmark for transparency.'],
+['Passenger','heritage',[56,72],[44,52],'Closest in values: van life, earthy tones, subtle branding. Mostly online.'],
+['Finisterre','heritage',[70,68],[54,66],'Coastal challenger with stores in the South West. Navy and sand.'],
+['Fjällräven','heritage',[78,76],[66,76],'Timeless heritage products that last decades, worn outdoors and in town.'],
+['Patagonia','tech',[84,62],[82,82],'Technical and activist. Heavy R&D and a global scale.'],
+['Rab','tech',[88,38],[94,90],'Alpine survival and synthetic shells. Not Drift’s fight.'],
+['Sunspel','mass',[93,92],[6,92],'Premium basics at £75+. Quiet, but city and tailoring-led.']];
+const LENS=[{t:'Quiet',b:'Loud',l:'Lower price',r:'Higher price',z:[56,76,30,26]},{t:'Higher price',b:'Lower price',l:'Everyday',r:'Technical',z:[42,58,30,34]}];
+const GN={drift:'Our position',mass:'High street and mass market',coastal:'Coastal, family and value',heritage:'Heritage, circular and trail utility',tech:'Alpine and technical'};
+const map=$('#map');
+MB.forEach((b,i)=>{const d=document.createElement('button');d.type='button';d.className='dot'+(b[1]==='drift'?' drift':'');d.dataset.g=b[1];d.innerHTML=`<i></i><span>${b[0]}</span>`;d.setAttribute('aria-label',b[0]);d.onclick=()=>pick(i);map.appendChild(d)});
+let lens=0;
+function place(){const L=LENS[lens];['t','b','l','r'].forEach(k=>$('#al-'+k).textContent=L[k]);
+$$('#map .dot').forEach((d,i)=>{const p=MB[i][2+lens];d.style.left=p[0]+'%';d.style.top=(100-p[1])+'%'});
+const z=$('#zone');z.style.left=(L.z[0]-L.z[2]/2)+'%';z.style.top=(100-L.z[1]-L.z[3]/2)+'%';z.style.width=L.z[2]+'%';z.style.height=L.z[3]+'%'}
+function pick(i){$$('#map .dot').forEach((d,j)=>d.classList.toggle('on',i===j));const b=MB[i];$('#info').innerHTML=`<b>${b[0].replace('&','&amp;')}</b><span class="g">${GN[b[1]]}</span><p>${b[4]}</p>`}
+$$('.lens button').forEach(b=>b.onclick=()=>{$$('.lens button').forEach(x=>x.setAttribute('aria-pressed',x===b));lens=+b.dataset.l;place()});
+place();pick(0);
+/* rivals tabs */
+const rt=$$('#rtabs [role=tab]');
+function selR(i){rt.forEach((t,j)=>{t.setAttribute('aria-selected',i===j);t.tabIndex=i===j?0:-1;const p=$('#rp'+j);p.hidden=i!==j;p.classList.toggle('on',i===j)})}
+rt.forEach((t,i)=>{t.onclick=()=>selR(i);t.onkeydown=e=>{const k={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(k){e.preventDefault();const n=(i+k+rt.length)%rt.length;selR(n);rt[n].focus()}}});
+/* cost per wear */
+function cpw(){const v=id=>+$('#'+id).value;const a=v('p1')/v('w1'),b=v('p2')/v('w2');
+$('#p1o').textContent='£'+v('p1');$('#w1o').textContent=v('w1');$('#p2o').textContent='£'+v('p2');$('#w2o').textContent=v('w2');
+const f=x=>x<1?Math.round(x*100)+'p':'£'+x.toFixed(2);$('#cpwo').textContent=f(a)+' vs '+f(b);
+$('#cpwm').textContent=b<a?`The Drift tee costs ${Math.round((1-b/a)*100)}% less per wear.`:b>a?'At these numbers the cheaper tee wins. Drift has to last longer to earn its price.':'The same cost per wear.'}
+['p1','w1','p2','w2'].forEach(id=>$('#'+id).oninput=cpw);cpw();
+/* colour landscape */
+const CL=[['Drift',[['#E6DDCB','cream'],['#2F3B30','green'],['#8C9A9E',''],['#3C3136',''],['#DE6D45','orange']]],
+['Finisterre',[['#E7DDBB','cream'],['#21409A','navy'],['#405174','navy'],['#F6F6F6','']]],
+['FatFace',[['#F4F2EA','cream'],['#2B5672','navy'],['#96C7D2','navy'],['#712C34','red']]],
+['Weird Fish',[['#162731','navy'],['#002B49','navy'],['#66A4B2','navy'],['#C0CDD5',''],['#E3454A','red']]],
+['Howies',[['#F2ECE4','cream'],['#3C77A8','navy'],['#474747',''],['#A85060','red']]],
+['Patagonia',[['#EFE8D9','cream'],['#293B4D','navy'],['#46647E','navy'],['#A3B4C4','']]],
+['Seasalt',[['#02191F','navy'],['#1D3058','navy'],['#7A0E0E','red']]],
+['Rapanui',[['#FFFFFF',''],['#363633',''],['#B80D3D','red']]],
+['Next',[['#F7F6F3','cream'],['#000000',''],['#840027','red']]],
+['Uniqlo',[['#F4F4F4',''],['#000000',''],['#EE0000','red']]]];
+$('#cland').innerHTML=CL.map((r,i)=>`<div class="row${i?'':' me'}"><b>${r[0]}</b><div class="sws">${r[1].map(c=>`<i style="background:${c[0]}" data-f="${c[1]}" title="${r[0]} ${c[0]}"></i>`).join('')}</div></div>`).join('');
+const CM={'':'Navy and cream are crowded; deep green and burnt orange are open ground.',navy:'Navy is the most crowded colour in the market. Keep it for product only.',cream:'Warm cream is everyone’s outdoor-heritage signal. Oatmeal is a background, never the thing people remember.',red:'The warm accents out there are reds. Keep Ember clearly orange in every proof.',green:'No one we sampled leads with a deep green. Pine is Drift’s most ownable colour.',orange:'Burnt orange is open ground, as long as it stays orange.'};
+$$('#clf button').forEach(b=>b.onclick=()=>{$$('#clf button').forEach(x=>x.setAttribute('aria-pressed',x===b));const f=b.dataset.f;$('#cland').classList.toggle('filt',!!f);$$('#cland i').forEach(i=>i.classList.toggle('hit',!!f&&i.dataset.f===f));$('#clmsg').textContent=CM[f]});
 
 watch();onScroll();
 </script>
