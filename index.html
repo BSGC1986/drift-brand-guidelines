@@ -658,6 +658,28 @@ input[type=range]{width:100%;accent-color:var(--pine)}
 @media (max-width:900px){.ppv,.prules,.sign,.boards{grid-template-columns:1fr}.plc{grid-template-columns:1fr 1fr}.sign>div{grid-template-columns:1fr}}
 
 
+
+/* ---- motion v1: one easy-ease curve, simple and quiet ---- */
+:root{--ease-io:cubic-bezier(.45,0,.25,1)}
+.js .rv{filter:none;transform:translateY(18px);transition:opacity .9s var(--ease-io),transform .9s var(--ease-io)}
+.js .rv.in{transform:none}
+/* staggered children: keyframes release after they run, so hover states still work */
+@keyframes itemIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.js .stg:not(.in)>*{opacity:0}
+.js .stg.in>*{animation:itemIn .85s var(--ease-io) backwards;animation-delay:calc(var(--i,0)*70ms)}
+/* rail: active marker slides in */
+.rail nav a{position:relative;transition:color .4s var(--ease-io),background .4s var(--ease-io)}
+.rail nav a::before{content:"";position:absolute;left:-6px;top:22%;bottom:22%;width:2px;border-radius:2px;background:var(--ember);transform:scaleY(0);transition:transform .45s var(--ease-io)}
+.rail nav a.on::before{transform:scaleY(1)}
+/* buttons, chips, tabs: soft lift */
+.btn{transition:background .35s var(--ease-io),transform .35s var(--ease-io)}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:none;transition-duration:.12s}
+.chips button,.tabs button,.rivals [role=tab]{transition:color .35s var(--ease-io),border-color .35s var(--ease-io),background .35s var(--ease-io)}
+/* tables: row highlight eases in */
+main table tbody tr{transition:background .4s var(--ease-io)}
+main table tbody tr:hover{background:rgba(60,49,54,.04)}
+@media (prefers-reduced-motion:reduce){.js .stg>*{animation:none!important;opacity:1!important}.btn:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -1284,7 +1306,8 @@ let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add
 
 /* reveal + nav */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
-function watch(){$$('.rv:not(.in),.land').forEach(el=>io.observe(el))}
+function prep(){$$('.three,.bar,.rules5,.prules,.chips,.gal,main table tbody').forEach(c=>{if(c.dataset.stg)return;c.dataset.stg=1;c.classList.remove('rv');c.classList.add('stg');[...c.children].forEach((k,i)=>k.style.setProperty('--i',Math.min(i,9)));io.observe(c)})}
+function watch(){prep();$$('.rv:not(.in),.land').forEach(el=>io.observe(el))}
 const links=$$('.rail nav a');
 const secs=links.map(a=>$(a.getAttribute('href')));
 const darkSecs=$$('[data-dark]');
