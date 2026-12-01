@@ -591,6 +591,54 @@ input[type=range]{width:100%;accent-color:var(--pine)}
   .post.fn h5{font-size:20px}
   .gal{columns:2;column-gap:8px}.ph{margin-bottom:8px}.ph figcaption{display:none}
 }
+
+/* ---------- print & placement ---------- */
+.ppv{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:40px}
+.ppv figure{background:var(--oat);border:1px solid var(--line);border-radius:4px;padding:22px 18px 14px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.ppv figure>svg{width:min(360px,100%);height:auto;filter:drop-shadow(0 18px 24px rgba(60,49,54,.14))}
+.ppv figcaption{font-family:var(--display);text-transform:uppercase;letter-spacing:.14em;font-size:12px;color:var(--body)}
+.ppv .tb{transition:fill .6s var(--ease)}
+.ppv .ink{transition:stroke .5s,fill .5s}
+.ppv .dim{opacity:0;transition:opacity .4s}
+.ppv.meas .dim{opacity:1}
+.ppv .fr{transition:opacity .45s var(--ease)}
+.pctl{display:flex;flex-wrap:wrap;gap:22px 36px;align-items:center;margin-top:18px}
+.pctl .seg{display:inline-flex;border:1px solid var(--line);border-radius:30px;padding:3px;background:var(--oat)}
+.pctl .seg button{padding:7px 16px;border-radius:30px;font-family:var(--display);text-transform:uppercase;letter-spacing:.12em;font-size:12px;color:var(--body)}
+.pctl .seg button[aria-pressed=true]{background:var(--soot);color:var(--paper)}
+.pctl .chk{display:inline-flex;gap:8px;align-items:center;font-size:14px;color:var(--body);cursor:pointer}
+.pctl .chk input{accent-color:var(--soot);width:16px;height:16px}
+.rel{margin-top:16px;max-width:62ch;font-family:var(--serif);font-size:19px;line-height:1.45;color:var(--body);min-height:3em}
+.rel b{font-family:var(--display);font-weight:500;text-transform:uppercase;letter-spacing:.1em;font-size:14px;color:var(--soot);margin-right:8px}
+.prules{list-style:none;counter-reset:r;display:grid;grid-template-columns:1fr 1fr;gap:0 40px;margin-top:10px}
+.prules li{counter-increment:r;display:grid;grid-template-columns:40px 1fr;padding:16px 0;border-top:1px solid var(--line)}
+.prules li::before{content:counter(r,decimal-leading-zero);font-family:var(--display);font-size:13px;color:var(--ember-text);letter-spacing:.1em;padding-top:3px}
+.prules b{display:block;font-family:var(--display);font-weight:500;text-transform:uppercase;letter-spacing:.06em;font-size:16px;margin-bottom:3px}
+.prules span{font-size:15px;color:var(--body)}
+.sign{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+.sign>div{background:var(--oat);border:1px solid var(--line);border-radius:4px;padding:24px;display:grid;grid-template-columns:150px 1fr;gap:22px;align-items:center}
+.sign svg{width:100%;height:auto}
+.sign b{display:block;font-family:var(--display);font-weight:500;text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px}
+.sign p{font-size:15px}
+.plc{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:10px}
+.plc>div{background:var(--oat);border:1px solid var(--line);border-radius:4px;padding:18px 16px;display:flex;flex-direction:column;gap:8px}
+.plc svg{width:96px;height:auto;align-self:center;margin-bottom:4px}
+.plc b{font-family:var(--display);font-weight:500;text-transform:uppercase;letter-spacing:.06em;font-size:15px}
+.plc p{font-size:13.5px;line-height:1.45}
+.vd{align-self:flex-start;font-family:var(--display);font-size:11px;text-transform:uppercase;letter-spacing:.14em;padding:2px 9px;border-radius:20px;border:1px solid}
+.vd.y{color:var(--pine);border-color:var(--pine)}
+.vd.s{color:var(--mist-text);border-color:var(--mist-text)}
+.vd.n{color:var(--ember-text);border-color:var(--ember-text)}
+.boards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+.boards>div{border:1px solid var(--line);border-radius:4px;padding:24px 26px}
+.boards ul{list-style:none;margin-top:10px}
+.boards li{padding:9px 0;border-top:1px solid var(--line);font-size:15px;color:var(--body)}
+.boards li:first-child{border-top:0}
+.boards .no{background:rgba(165,65,29,.05)}
+.dd{margin-top:14px;border-left:3px solid var(--ember);padding:4px 0 4px 20px}
+.dd p{font-size:15.5px;margin-top:6px}
+.dd p:first-child{margin-top:0}
+@media (max-width:900px){.ppv,.prules,.sign,.boards{grid-template-columns:1fr}.plc{grid-template-columns:1fr 1fr}.sign>div{grid-template-columns:1fr}.sign svg{max-width:170px}}
 </style>
 </head>
 <body>
@@ -611,9 +659,10 @@ input[type=range]{width:100%;accent-color:var(--pine)}
     <li><a href="#texture"><span>11</span>Texture</a></li>
     <li><a href="#devices"><span>12</span>Graphic devices</a></li>
     <li><a href="#applications"><span>13</span>Applications</a></li>
-    <li><a href="#product"><span>14</span>Product &amp; claims</a></li>
-    <li><a href="#test"><span>15</span>The Drift Test</a></li>
-    <li><a href="#assets"><span>16</span>Assets</a></li>
+    <li><a href="#print"><span>14</span>Print &amp; placement</a></li>
+    <li><a href="#product"><span>15</span>Product &amp; claims</a></li>
+    <li><a href="#test"><span>16</span>The Drift Test</a></li>
+    <li><a href="#assets"><span>17</span>Assets</a></li>
   </ol></nav>
   <div class="meta"><div class="prog"><i></i></div>Brand guidelines v1.1 draft<br>1 December 2026</div>
 </aside>
@@ -1033,7 +1082,7 @@ input[type=range]{width:100%;accent-color:var(--pine)}
  <div class="wrap">
   <h2 class="rv">Applications<small>Quiet on the product, warm in the story.</small></h2>
   <div class="apps">
-    <div class="app rv"><span class="lbl">Tee front · monogram, never larger than a palm</span>
+    <div class="app rv"><span class="lbl">Plain tee · tonal monogram, never larger than a palm</span>
       <div class="tee"><svg viewBox="0 0 300 320" aria-label="T-shirt mock-up with a small chest monogram"><path class="body-c" id="teec" fill="#E6DDCB" stroke="rgba(60,49,54,.25)" stroke-width="1.2" d="M104 18 C 120 30, 180 30, 196 18 L 262 46 L 292 112 L 248 128 L 236 104 L 238 306 C 190 314, 110 314, 62 306 L 64 104 L 52 128 L 8 112 L 38 46 Z"/><path d="M104 18 C 120 44, 180 44, 196 18" fill="none" stroke="rgba(60,49,54,.3)" stroke-width="3"/><image class="emb" id="teem" href="logo/mono-soot.png" x="184" y="78" width="26" height="36"/></svg></div>
       <div class="gchips" id="teeg" role="group" aria-label="Garment colour"><button aria-pressed="true" data-c="#E6DDCB" data-m="soot" style="background:#E6DDCB" aria-label="Oatmeal"></button><button aria-pressed="false" data-c="#2F3B30" data-m="oat" style="background:#2F3B30" aria-label="Pine"></button><button aria-pressed="false" data-c="#3C3136" data-m="oat" style="background:#3C3136" aria-label="Soot"></button><button aria-pressed="false" data-c="#8C9A9E" data-m="soot" style="background:#8C9A9E" aria-label="Mist"></button></div></div>
     <div class="app rv"><span class="lbl">Swing tag · kraft card, one ink, fabric first</span>
@@ -1050,6 +1099,107 @@ input[type=range]{width:100%;accent-color:var(--pine)}
 </section>
 
 <!-- 13 PRODUCT -->
+<section id="print" class="paper">
+ <div class="wrap">
+  <h2 class="rv">Print &amp; placement<small>Big and quiet on the back. A smaller companion on the chest. Never the same thing twice.</small></h2>
+  <p class="lede rv">Every printed Drift tee is a pair: a large, elegant piece on the back, and a smaller one on the left chest, where a pocket would sit. They're related, never repeated. You notice the front first; the back is what you see as someone walks away.</p>
+  <div class="ppv rv" id="ppv" style="--ink:#3C3136;--dimc:#A5411D">
+    <figure><svg viewBox="0 0 300 330" role="img" aria-label="T-shirt front with Drift print placement"><path class="tb" d="M104 18 C 120 30, 180 30, 196 18 L 262 46 L 292 112 L 248 128 L 236 104 L 238 306 C 190 314, 110 314, 62 306 L 64 104 L 52 128 L 8 112 L 38 46 Z" fill="#E6DDCB" stroke="rgba(60,49,54,.25)" stroke-width="1.2"/><path d="M104 18 C 120 44, 180 44, 196 18" fill="none" stroke="rgba(60,49,54,.3)" stroke-width="3"/><g class="fr" data-f="detail"><svg x="168" y="58" width="26" height="26" viewBox="96 50 66 66"><use href="#artA"/></svg><circle cx="181" cy="71" r="13" fill="none" class="ink" style="stroke:var(--ink)" stroke-width="1"/></g><g class="fr" data-f="seed" style="opacity:0"><use href="#artSeed" transform="translate(168 58) scale(.13)"/></g><g class="fr" data-f="echo" style="opacity:0"><use href="#artEcho" transform="translate(168 58) scale(.13)"/></g><g class="dim" fill="none" style="stroke:var(--dimc)" stroke-width=".8"><path d="M168 92 H194 M168 89 v6 M194 89 v6"/><path d="M196 20 V58 M193 58 h6" stroke-dasharray="2 2"/></g><g class="dim" font-family="Work Sans, sans-serif" font-size="7" style="fill:var(--dimc)"><text x="181" y="103" text-anchor="middle">7.5–8.5 cm</text><text x="202" y="42">8–9 cm</text></g></svg><figcaption>Front · left chest companion</figcaption></figure>
+    <figure><svg viewBox="0 0 300 330" role="img" aria-label="T-shirt back with Drift print placement"><defs>
+<clipPath id="pcA"><circle cx="100" cy="100" r="90"/></clipPath>
+<g id="artA"><g clip-path="url(#pcA)" class="ink" style="stroke:var(--ink)" fill="none" stroke-width="2.2" stroke-linecap="round">
+ <circle cx="128" cy="78" r="17" fill="#DE6D45" stroke="none"/>
+ <path d="M4 118 C 30 96, 46 88, 66 98 S 98 80, 120 92 S 160 84, 196 104"/>
+ <path d="M4 128 C 34 112, 52 108, 74 116 S 112 102, 140 110 S 176 104, 196 116"/>
+ <path d="M4 138 C 40 128, 62 126, 86 132 S 130 122, 160 128 S 186 126, 196 130"/>
+ <path d="M14 152 h22 M44 152 h40 M92 152 h28 M128 152 h44" />
+ <path d="M8 162 h30 M46 162 h18 M72 162 h52 M132 162 h50"/>
+ <path d="M20 172 h40 M68 172 h26 M102 172 h44 M154 172 h28"/>
+ <path d="M30 182 h24 M62 182 h60 M130 182 h36"/>
+ <path d="M58 60 l6 -3 l6 3 M74 52 l5 -2.5 l5 2.5"/>
+</g><circle cx="100" cy="100" r="90" class="ink" style="stroke:var(--ink)" fill="none" stroke-width="2.4"/></g>
+<g id="artSeed"><circle cx="100" cy="100" r="90" class="ink" style="stroke:var(--ink)" fill="none" stroke-width="7"/><circle cx="100" cy="88" r="34" fill="#DE6D45"/><path d="M22 126 H178" class="ink" style="stroke:var(--ink)" fill="none" stroke-width="7" stroke-linecap="round"/><path d="M44 148 H96 M108 148 H156" class="ink" style="stroke:var(--ink)" fill="none" stroke-width="7" stroke-linecap="round"/></g>
+<g id="artEcho"><clipPath id="pcE"><circle cx="100" cy="100" r="90"/></clipPath><g clip-path="url(#pcE)" class="ink" style="stroke:var(--ink)" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="70" cy="64" r="14"/><path d="M40 170 L60 112 L80 170 M50 142 H70 M100 176 L124 96 L148 176 M110 144 H138 M120 120 H128 M150 172 L166 128 L182 172"/><path d="M4 178 H196"/></g><circle cx="100" cy="100" r="90" class="ink" style="stroke:var(--ink)" fill="none" stroke-width="6"/></g>
+</defs><path class="tb" d="M104 18 C 120 24, 180 24, 196 18 L 262 46 L 292 112 L 248 128 L 236 104 L 238 306 C 190 314, 110 314, 62 306 L 64 104 L 52 128 L 8 112 L 38 46 Z" fill="#E6DDCB" stroke="rgba(60,49,54,.25)" stroke-width="1.2"/><path d="M104 18 C 120 26, 180 26, 196 18" fill="none" stroke="rgba(60,49,54,.3)" stroke-width="3"/><use href="#artA" transform="translate(104 52) scale(.46)"/><g class="ink" style="stroke:var(--ink)" transform="translate(150 152)"><text text-anchor="middle" y="0" font-family="Caveat, cursive" font-size="11" class="ink" style="fill:var(--ink)" stroke="none">drift</text><text text-anchor="middle" y="8" font-family="Oswald, sans-serif" font-size="4.2" letter-spacing=".8" class="ink" style="fill:var(--ink)" stroke="none">No. 01 · 2027</text></g><rect x="64" y="284" width="5" height="10" fill="#3C3136" rx=".8"/><g class="dim" fill="none" style="stroke:var(--dimc)" stroke-width=".8"><path d="M106 46 H194 M106 43 v6 M194 43 v6"/><path d="M98 22 V52 M95 52 h6" stroke-dasharray="2 2"/><path d="M150 166 v0"/></g><g class="dim" font-family="Work Sans, sans-serif" font-size="7" style="fill:var(--dimc)"><text x="150" y="41" text-anchor="middle">26–30 cm</text><text x="94" y="40" text-anchor="end">9–10 cm</text><text x="150" y="176" text-anchor="middle">sign-off 4–5 cm</text><text x="74" y="281">woven tab</text></g></svg><figcaption>Back · the main piece, signed</figcaption></figure>
+  </div>
+  <div class="pctl rv">
+   <div class="seg" role="group" aria-label="How the front relates to the back" id="prel"><button aria-pressed="true" data-f="detail">Detail</button><button aria-pressed="false" data-f="seed">Seed</button><button aria-pressed="false" data-f="echo">Echo</button></div>
+   <div class="gchips" id="pcol" role="group" aria-label="Garment colour"><button aria-pressed="true" data-c="#E6DDCB" data-i="#3C3136" data-d="#A5411D" style="background:#E6DDCB" aria-label="Oatmeal"></button><button aria-pressed="false" data-c="#2F3B30" data-i="#E6DDCB" data-d="#E58B6B" style="background:#2F3B30" aria-label="Pine"></button><button aria-pressed="false" data-c="#3C3136" data-i="#E6DDCB" data-d="#E58B6B" style="background:#3C3136" aria-label="Soot"></button><button aria-pressed="false" data-c="#8C9A9E" data-i="#3C3136" data-d="#A5411D" style="background:#8C9A9E" aria-label="Mist"></button></div>
+   <label class="chk"><input type="checkbox" id="pmeas"> Show measurements</label>
+  </div>
+  <p class="rel rv" id="prtx" aria-live="polite"></p>
+  <p class="rv" style="font-size:14px;margin-top:6px;color:var(--mist-text)">Sample artwork drawn for this page to show the system. It is not a final design.</p>
+
+  <h3 class="rv">The rules <span class="prop">Proposed</span></h3>
+  <ol class="prules rv">
+   <li><div><b>Never the same design twice</b><span>Front and back always differ. Use Detail, Seed or Echo, and only one of them per garment.</span></div></li>
+   <li><div><b>The back tells the story</b><span>One large piece, 26–30 cm wide, starting 9–10 cm below the collar seam. Plenty of bare fabric around it.</span></div></li>
+   <li><div><b>The chest is a companion</b><span>7.5–8.5 cm wide, on the left chest where a pocket would sit, about 8–9 cm below the shoulder seam. It points to the back; it doesn't summarise it.</span></div></li>
+   <li><div><b>Line first, one or two inks</b><span>Hand-drawn linework, stipple and block-print texture. One ink, plus a single Ember accent (the sun) if it earns its place.</span></div></li>
+   <li><div><b>A small family of frames</b><span>Circle, tall slot, rectangle or no frame at all. One frame shape per design, used on both front and back.</span></div></li>
+   <li><div><b>The name is never the picture</b><span>No wordmark, slogan, badge or place name inside the artwork. The brand lives on the tag and in the sign-off.</span></div></li>
+   <li><div><b>Signed, not branded</b><span>A small sign-off under the back print, about 4–5 cm wide: the signature in the artwork's ink, or the Ember seal. Apart from the woven hem tab, it's the only brand mark on the outside.</span></div></li>
+   <li><div><b>Anywhere, never somewhere</b><span>Hills, water, trees, weather, animals. Never landmarks, flags or symbols that belong to a particular place or culture.</span></div></li>
+  </ol>
+
+  <h3 class="rv">The sign-off <span class="prop">Proposed</span></h3>
+  <div class="sign rv">
+   <div><svg viewBox="0 0 150 90" aria-label="Handwritten sign-off with drop number"><text x="75" y="44" text-anchor="middle" font-family="Caveat, cursive" font-size="44" fill="#3C3136">drift</text><path d="M40 52 C 70 58, 96 56, 116 50" fill="none" stroke="#DE6D45" stroke-width="2" stroke-linecap="round"/><text x="75" y="76" text-anchor="middle" font-family="Oswald, sans-serif" font-size="11" letter-spacing="2.5" fill="#3C3136">NO. 01 · 2027</text></svg>
+    <div><b>Option A · Artist's signature</b><p>A handwritten “drift” with the drop number and year, like a printmaker numbering an edition. It makes each design part of a collection. Draw it by hand once and use it as master artwork; never set it in a font.</p></div></div>
+   <div><svg viewBox="0 0 150 90" aria-label="Square seal sign-off with monogram"><rect x="53" y="14" width="44" height="44" rx="3" fill="#DE6D45"/><text x="75" y="46" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="26" font-weight="600" fill="#FBF6EC">d.</text><text x="75" y="76" text-anchor="middle" font-family="Oswald, sans-serif" font-size="11" letter-spacing="2.5" fill="#3C3136">NO. 01 · 2027</text></svg>
+    <div><b>Option B · Printmaker's seal</b><p>The “d.” monogram knocked out of a small square of Ember, like the stamp an artist presses onto a print. It doubles as the one Ember touch, so the artwork itself stays one ink.</p></div></div>
+  </div>
+  <p class="rv" style="font-size:15px;margin-top:14px">Pick one and keep it for every drop. Option B also works by itself on tags, stickers and social posts.</p>
+
+  <h3 class="rv">Where the brand can live</h3>
+  <p class="rv" style="font-size:15.5px">At most <b>two</b> brand touches per garment. Quiet marks become loud when they pile up.</p>
+  <div class="plc rv">
+   <div><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M42 8 C 50 14, 70 14, 78 8 L 104 20 L 116 46 L 98 52 L 94 42 L 95 114 C 76 117, 44 117, 25 114 L 26 42 L 22 52 L 4 46 L 16 20 Z" fill="none" stroke="#3C3136" stroke-width="2"/><rect x="87" y="98" width="6" height="12" rx="1" fill="#DE6D45"/></svg><span class="vd y">Yes · always</span><b>Hem tab</b><p>Woven “d.” tab in the wearer's left side seam, about 15 × 30 mm. This is the default brand mark on every garment.</p></div>
+   <div><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M42 8 C 50 14, 70 14, 78 8 L 104 20 L 116 46 L 98 52 L 94 42 L 95 114 C 76 117, 44 117, 25 114 L 26 42 L 22 52 L 4 46 L 16 20 Z" fill="none" stroke="#3C3136" stroke-width="2"/><rect x="52" y="17" width="16" height="7" rx="1" fill="#DE6D45"/></svg><span class="vd y">Yes · inside</span><b>Nape</b><p>Printed inside the neck instead of a scratchy label: monogram, size and care. On the outside only for plain tees; on printed tees the back is already busy.</p></div>
+   <div><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M42 8 C 50 14, 70 14, 78 8 L 104 20 L 116 46 L 98 52 L 94 42 L 95 114 C 76 117, 44 117, 25 114 L 26 42 L 22 52 L 4 46 L 16 20 Z" fill="none" stroke="#3C3136" stroke-width="2"/><rect x="72" y="32" width="12" height="12" rx="1" fill="#DE6D45"/></svg><span class="vd s">Plain tees only</span><b>Left chest</b><p>On printed tees the chest belongs to the companion art. On plain core tees, a tonal embroidered “d.” is fine, no wider than 4 cm.</p></div>
+   <div><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M42 8 C 50 14, 70 14, 78 8 L 104 20 L 116 46 L 98 52 L 94 42 L 95 114 C 76 117, 44 117, 25 114 L 26 42 L 22 52 L 4 46 L 16 20 Z" fill="none" stroke="#3C3136" stroke-width="2"/><rect x="98" y="30" width="8" height="8" rx="1" fill="#DE6D45"/></svg><span class="vd s">Sometimes</span><b>Upper sleeve</b><p>A small tonal monogram for sweats and long sleeves. Not on tees that already carry front and back prints.</p></div>
+   <div><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M42 8 C 50 14, 70 14, 78 8 L 104 20 L 116 46 L 98 52 L 94 42 L 95 114 C 76 117, 44 117, 25 114 L 26 42 L 22 52 L 4 46 L 16 20 Z" fill="none" stroke="#3C3136" stroke-width="2"/><rect x="91" y="50" width="3" height="52" rx="1" fill="#DE6D45"/></svg><span class="vd n">Not for now</span><b>Side seam</b><p>Ink across or right next to a seam goes on unevenly and cracks, and many heavy blanks have side seams. Save it for a limited drop if a printer can prove it.</p></div>
+  </div>
+
+  <h3 class="rv">Sizes and print specs <span class="prop">Proposed – confirm on samples</span></h3>
+  <table class="rv"><thead><tr><th></th><th>XS–M</th><th>L–XXL</th></tr></thead><tbody>
+   <tr><td>Back print width</td><td>26 cm</td><td>30 cm</td></tr>
+   <tr><td>Back print top, below collar seam</td><td>9 cm</td><td>10 cm</td></tr>
+   <tr><td>Chest companion width</td><td>7.5 cm</td><td>8.5 cm</td></tr>
+   <tr><td>Chest top, below shoulder seam</td><td>8 cm</td><td>9 cm</td></tr>
+   <tr><td>Sign-off width</td><td>4 cm</td><td>4.5 cm</td></tr>
+  </tbody></table>
+  <ol class="prules rv" style="margin-top:22px">
+   <li><div><b>Two artwork sizes, not six</b><span>Grade the artwork in two sets so it doesn't swamp a Small or get lost on an XXL, without paying for a screen in every size.</span></div></li>
+   <li><div><b>Soft hand on heavy cotton</b><span>Water-based or discharge inks so the print sinks into the cloth. Discharge only on reactive-dyed 100% cotton, so check with the mill. Avoid thick plastisol on the back panel.</span></div></li>
+   <li><div><b>Line weights that survive</b><span>As a starting point: positive lines at least 0.3 mm, knocked-out lines 0.5 mm, stipple dots 0.4 mm. On the chest piece, simplify rather than shrink. Get the printer's minimums before final art.</span></div></li>
+   <li><div><b>Master artwork, matched colour</b><span>Vector at 1:1, spot colours matched to the palette. Strike-off on the real fabric and wash it five times before bulk.</span></div></li>
+  </ol>
+
+  <h3 class="rv">What the reference boards say</h3>
+  <div class="boards rv">
+   <div><span class="label">Yes · from “T-shirts I like” and the references</span><ul>
+    <li>Hand-drawn linework, block print, stipple and ink wash</li>
+    <li>Natural subjects: tree rings, pines, waves, hills, whales, owls</li>
+    <li>Artwork held in a circle or a tall slot, with lots of bare fabric around it</li>
+    <li>Front and back pairs where a small chest piece hints at the large back piece</li>
+    <li>One warm accent, often a red-orange sun</li>
+    <li>Signed, dated work, like a printmaker's edition</li></ul></div>
+   <div class="no"><span class="label">No · from “T-shirts I don't like”</span><ul>
+    <li>The brand name is the graphic (stacked, boxed or oversized wordmarks)</li>
+    <li>Slogans and place names as decoration</li>
+    <li>A badge with the brand name inside the artwork</li>
+    <li>A logo running vertically down the spine</li>
+    <li>Colour-block stripes and loud colour</li>
+    <li>A small chest logo with nothing behind it to say</li></ul></div>
+  </div>
+  <div class="dd rv"><span class="label">Design director's notes</span>
+   <p><b>Borrow the technique, not the symbols.</b> Many of the pieces you like are Japanese in style: ink washes, woodblock waves, a red seal, a rising sun, torii gates, kanji. The techniques suit Drift well. The symbols would tie Drift to one place and someone else's culture, which goes against “Anywhere, never somewhere”. Keep the wash, the wave and the seal; drop the kanji, the gates and any sun with rays.</p>
+   <p><b>Full colour is a later drop.</b> The watercolour and multi-colour references need DTG or many screens. Launch with one or two inks: it's cheaper, softer to wear and quieter.</p>
+   <p><b>This changes Applications.</b> The tee front monogram now applies to plain tees only. On printed tees the left chest carries the companion art.</p>
+  </div>
+ </div>
+</section>
 <section id="product" class="dark" data-dark>
  <div class="wrap">
   <h2 class="rv">Product &amp; claims<small>The garment is our strongest proof. Every claim about it can be proven.</small></h2>
@@ -1278,6 +1428,18 @@ const CM={'':'Navy and cream are crowded; deep green and burnt orange are open g
 $$('#clf button').forEach(b=>b.onclick=()=>{$$('#clf button').forEach(x=>x.setAttribute('aria-pressed',x===b));const f=b.dataset.f;$('#cland').classList.toggle('filt',!!f);$$('#cland i').forEach(i=>i.classList.toggle('hit',!!f&&i.dataset.f===f));$('#clmsg').textContent=CM[f]});
 
 watch();onScroll();
+
+/* print & placement */
+(function(){const pv=$('#ppv');if(!pv)return;
+ const R={detail:['Detail','A close crop lifted from the back piece, here the sun and the first hill. Someone sees part of the story, then the rest as you walk away.'],
+  seed:['Seed','One element from the back, simplified until it reads at 8 cm: the sun and the horizon. Best for very detailed back pieces.'],
+  echo:['Echo','Same frame, a different moment. The back is the sea at sunrise; the chest is the hills under the moon. Related but not repeated.']};
+ function rel(f){$$('#prel button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===f));$$('#ppv .fr').forEach(g=>g.style.opacity=g.dataset.f===f?1:0);$('#prtx').innerHTML='<b>'+R[f][0]+'</b>'+R[f][1]}
+ $$('#prel button').forEach(b=>b.onclick=()=>rel(b.dataset.f));rel('detail');
+ function col(b){$$('#pcol button').forEach(x=>x.setAttribute('aria-pressed',x===b));$$('#ppv .tb').forEach(t=>t.setAttribute('fill',b.dataset.c));pv.style.setProperty('--ink',b.dataset.i);pv.style.setProperty('--dimc',b.dataset.d)}
+ $$('#pcol button').forEach(b=>b.onclick=()=>col(b));col($('#pcol button'));
+ $('#pmeas').onchange=e=>pv.classList.toggle('meas',e.target.checked);
+})();
 </script>
 </body>
 </html>
