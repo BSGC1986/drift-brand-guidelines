@@ -63,7 +63,7 @@ section{position:relative;padding:clamp(80px,11vw,150px) var(--gutter)}
 /* ---------- type ---------- */
 h1,h2,h3{font-family:var(--display);font-weight:600;text-transform:uppercase;line-height:1.02;letter-spacing:.01em;text-wrap:balance}
 h2{font-size:clamp(44px,6.4vw,92px);margin-bottom:28px}
-h2 small{display:block;font-family:var(--serif);font-weight:300;font-style:italic;text-transform:none;letter-spacing:0;font-size:.32em;line-height:1.2;margin-top:14px;color:var(--body)}
+h2 small{display:block;font-family:var(--serif);font-weight:300;font-style:italic;text-transform:none;letter-spacing:0;font-size:.32em;line-height:1.35;margin-top:14px;color:var(--body)}
 .dark h2 small{color:rgba(230,221,203,.75)}
 h3{font-size:clamp(20px,1.8vw,26px);font-weight:500;letter-spacing:.05em;margin:56px 0 18px}
 .lede{font-family:var(--serif);font-weight:300;font-size:clamp(21px,2.1vw,29px);line-height:1.38;max-width:34ch;color:var(--body)}
@@ -152,6 +152,7 @@ blockquote.name{margin-top:28px;font-family:var(--serif);font-weight:300;font-si
 
 /* ---------- audience ---------- */
 .aud{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,80px);align-items:start}
+.aud h2{font-size:clamp(40px,5vw,72px)}
 .aud figure{border-radius:4px;overflow:hidden;position:sticky;top:40px}
 .aud figure img{width:100%;aspect-ratio:16/11;object-fit:cover}
 .aud figcaption{font-size:13px;color:var(--body);padding-top:8px}
@@ -339,7 +340,7 @@ input[type=range]{width:100%;accent-color:var(--pine)}
 .js .land.in path,.js .land.in line{stroke-dashoffset:0}
 .js .land .sun{transform:translateY(34px);transition:transform 2.4s 1s var(--ease)}
 .js .land.in .sun{transform:none}
-.contour{position:absolute;inset:0;opacity:.9}
+.contour{position:absolute;inset:0;opacity:.55;-webkit-mask-image:linear-gradient(to bottom,transparent 0,transparent 30%,#000 75%);mask-image:linear-gradient(to bottom,transparent 0,transparent 30%,#000 75%)}
 .contour path{fill:none;stroke:var(--mist);stroke-width:1}
 .dev.ct{background:var(--pine);color:var(--oat)}
 .dev.ct .lbl,.dev.ct p{color:rgba(230,221,203,.8)}
@@ -366,16 +367,16 @@ input[type=range]{width:100%;accent-color:var(--pine)}
 .card::before{content:"";position:absolute;top:14px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--paper);box-shadow:inset 0 1px 2px rgba(0,0,0,.25)}
 .card::after{content:"";position:absolute;inset:0;background-image:var(--grain);opacity:.35;mix-blend-mode:multiply}
 .card img{width:96px;margin:10px auto 0}
-.card .fs{font-family:var(--display);text-transform:uppercase;letter-spacing:.16em;font-size:10px;text-align:center;line-height:1.6}
+.card .fs{font-family:var(--display);text-transform:uppercase;letter-spacing:.12em;font-size:11px;text-align:center;line-height:1.6}
 .card.back .story{font-family:var(--serif);font-size:16px;line-height:1.3;text-align:center}
 .swing:hover .card{transform:rotate(-3deg)}
 .swing:hover .card.back{transform:rotate(4deg)}
 .social{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .post{aspect-ratio:1;border-radius:4px;position:relative;overflow:hidden}
 .post img{width:100%;height:100%;object-fit:cover}
-.post .cap{position:absolute;left:14px;right:14px;bottom:12px;color:var(--paper);font-family:var(--serif);font-size:19px;line-height:1.2;text-shadow:0 1px 10px rgba(0,0,0,.35)}
+.post .cap{position:absolute;left:0;right:0;bottom:0;padding:36px 14px 12px;background:linear-gradient(to top,rgba(60,49,54,.72),rgba(60,49,54,0));color:var(--paper);font-family:var(--serif);font-size:19px;line-height:1.2;text-shadow:0 1px 10px rgba(0,0,0,.35)}
 .post.fn{background:var(--oat);padding:18px;display:flex;flex-direction:column;justify-content:space-between;border:1px solid var(--line)}
-.post.fn .fieldnote{font-size:12px;line-height:1.7}
+.post.fn .fieldnote{font-size:12px;line-height:1.7;letter-spacing:.14em}
 .post.fn h5{font-family:var(--display);font-weight:600;text-transform:uppercase;font-size:28px;line-height:1}
 .post.fn img{width:64px;height:auto}
 .web{border-radius:4px;overflow:hidden;border:1px solid var(--line)}
@@ -451,8 +452,8 @@ input[type=range]{width:100%;accent-color:var(--pine)}
 
 
 
-.mani{margin:10px 0 90px;max-width:30ch}
-.mani p{font-family:var(--serif);font-weight:300;font-size:clamp(22px,2.3vw,32px);line-height:1.35;color:var(--paper);max-width:none;margin-bottom:18px}
+.mani{margin:10px 0 90px;max-width:min(100%,600px)}
+.mani p{font-family:var(--serif);font-weight:300;font-size:clamp(22px,2.3vw,32px);line-height:1.4;color:var(--paper);max-width:none;margin-bottom:18px}
 .mani p.s{font-style:italic;color:var(--ember-light)}
 .mani p:last-child{font-style:italic;margin-top:30px}
 .js .mani.rv p{opacity:0;transform:translateY(14px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
@@ -874,15 +875,15 @@ input[type=range]{width:100%;accent-color:var(--pine)}
   </div>
   <div class="mood on" role="tabpanel" id="m0" aria-labelledby="t0">
     <div class="collage"><img src="img/A3.jpg" alt="Hands warming at a fire at golden hour" loading="lazy"><img src="img/A4.jpg" alt="Mist over pine forest" loading="lazy"><img src="img/B7.jpg" alt="View out of a tent onto a beach" loading="lazy"></div>
-    <div class="txt"><h4>Coastline, pine forest, first light, the fire on the beach.</h4><dl><dt>Scenes</dt><dd>Small figures in big landscapes</dd><dt>Lead colour</dt><dd>Pine</dd><dt>Light</dt><dd>Blue hour, mist, firelight</dd></dl></div>
+    <div class="txt"><h4 aria-level="3">Coastline, pine forest, first light, the fire on the beach.</h4><dl><dt>Scenes</dt><dd>Small figures in big landscapes</dd><dt>Lead colour</dt><dd>Pine</dd><dt>Light</dt><dd>Blue hour, mist, firelight</dd></dl></div>
   </div>
   <div class="mood" role="tabpanel" id="m1" aria-labelledby="t1" hidden>
     <div class="collage"><img src="img/C2.jpg" alt="Paper map held up in a car at sunset" loading="lazy"><img src="img/C1.jpg" alt="Worn boots on a dashboard on a snowy forest road" loading="lazy"><img src="img/A6.jpg" alt="An older cream van with faded colour" loading="lazy"></div>
-    <div class="txt"><h4>Older vans, paper maps, boots on the dash, a flask at a lay-by.</h4><dl><dt>Scenes</dt><dd>The trip, not the destination</dd><dt>Lead colour</dt><dd>Mist</dd><dt>Light</dt><dd>Low sun through the windscreen, overcast</dd></dl></div>
+    <div class="txt"><h4 aria-level="3">Older vans, paper maps, boots on the dash, a flask at a lay-by.</h4><dl><dt>Scenes</dt><dd>The trip, not the destination</dd><dt>Lead colour</dt><dd>Mist</dd><dt>Light</dt><dd>Low sun through the windscreen, overcast</dd></dl></div>
   </div>
   <div class="mood" role="tabpanel" id="m2" aria-labelledby="t2" hidden>
     <div class="collage"><img src="img/C3.jpg" alt="A lantern lit on a wooden table" loading="lazy"><img src="img/A9.jpg" alt="A cabin window looking onto snowy woods" loading="lazy"><img src="img/B1.jpg" alt="Blanket and mug on a porch" loading="lazy"></div>
-    <div class="txt"><h4>Sofa, cabin, kitchen table, rain on the window. Same clothes, same warmth.</h4><dl><dt>Scenes</dt><dd>Shared, lamp-lit, lived in</dd><dt>Lead colour</dt><dd>Ember (as light, not fill)</dd><dt>Light</dt><dd>Lamp, candle, stove</dd></dl></div>
+    <div class="txt"><h4 aria-level="3">Sofa, cabin, kitchen table, rain on the window. Same clothes, same warmth.</h4><dl><dt>Scenes</dt><dd>Shared, lamp-lit, lived in</dd><dt>Lead colour</dt><dd>Ember (as light, not fill)</dd><dt>Light</dt><dd>Lamp, candle, stove</dd></dl></div>
   </div>
   <p class="thread rv">The fire is the thread. Wherever it burns, Drift belongs there.</p>
   <div class="princ rv">
@@ -1059,8 +1060,8 @@ input[type=range]{width:100%;accent-color:var(--pine)}
     <div>
       <p>Enough grain to feel like film at arm's length, invisible in body text. Texture lives in images and backgrounds – type and logos stay crisp.</p>
       <div class="ka">
-        <div><h4>Keep</h4><ul><li>Film grain, soft faded blacks</li><li>Natural light, real weather</li><li>Imperfect, candid framing</li><li>Screen-print, riso, halftone</li><li>Uncoated, kraft, recycled stock</li></ul></div>
-        <div class="av"><h4>Avoid</h4><ul><li>Glossy gradients, slick 3D</li><li>HDR, oversaturated skies</li><li>AI-smooth skin</li><li>Heavy fake distressing</li><li>Gloss lamination, foils</li></ul></div>
+        <div><h4 aria-level="3">Keep</h4><ul><li>Film grain, soft faded blacks</li><li>Natural light, real weather</li><li>Imperfect, candid framing</li><li>Screen-print, riso, halftone</li><li>Uncoated, kraft, recycled stock</li></ul></div>
+        <div class="av"><h4 aria-level="3">Avoid</h4><ul><li>Glossy gradients, slick 3D</li><li>HDR, oversaturated skies</li><li>AI-smooth skin</li><li>Heavy fake distressing</li><li>Gloss lamination, foils</li></ul></div>
       </div>
     </div>
   </div>
@@ -1072,14 +1073,14 @@ input[type=range]{width:100%;accent-color:var(--pine)}
  <div class="wrap">
   <h2 class="rv">Graphic devices<small>A small kit, used one or two at a time. Collected, not designed.</small></h2>
   <div class="devs">
-    <div class="dev rv"><div><h4>Field notes</h4><p>Numbers, times and dates in spaced condensed capitals. This one is live – it reads your clock.</p></div>
-      <div class="fieldnote">Field notes – No. 004<br><span id="fnl">First light</span> – <span class="t" id="fnt">06:42</span><br><span id="fnd">29.11.26</span></div></div>
-    <div class="dev rv"><div><h4>Line landscapes</h4><p>One line weight, hills and sea, a low Ember sun. Anywhere, never somewhere.</p></div>
+    <div class="dev rv"><div><h4 aria-level="3">Field notes</h4><p>Numbers, times and dates in spaced condensed capitals. This one is live – it reads your clock.</p></div>
+      <div class="fieldnote">Field notes – No.&nbsp;004<br><span id="fnl">First light</span> – <span class="t" id="fnt">06:42</span><br><span id="fnd">29.11.26</span></div></div>
+    <div class="dev rv"><div><h4 aria-level="3">Line landscapes</h4><p>One line weight, hills and sea, a low Ember sun. Anywhere, never somewhere.</p></div>
       <svg class="land" id="land" viewBox="0 0 400 150" aria-hidden="true"><clipPath id="hz"><rect x="0" y="0" width="400" height="104"/></clipPath><circle class="sun" cx="268" cy="104" r="26" clip-path="url(#hz)"/><path d="M4 112 C 60 70, 96 64, 140 92 S 220 120, 252 96 S 330 58, 396 98"/><line x1="4" y1="128" x2="396" y2="128"/><path d="M40 140 C 120 136, 180 144, 260 139 S 360 136, 396 140"/></svg></div>
     <div class="dev ct rv"><svg class="contour" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true" id="ctr"></svg>
-      <div style="position:relative"><h4>Contours and routes</h4><p>Topographic lines behind type and on labels. Never a real, recognisable map.</p></div>
+      <div style="position:relative"><h4 aria-level="3">Contours and routes</h4><p>Topographic lines behind type and on labels. Never a real, recognisable map.</p></div>
       <div class="label" style="position:relative;color:var(--paper)">Route 02 · the long way</div></div>
-    <div class="dev an rv"><div><h4>Hand annotations</h4><p>Handwritten notes and arrows on photos – the quiet way to name the product.</p></div>
+    <div class="dev an rv"><div><h4 aria-level="3">Hand annotations</h4><p>Handwritten notes and arrows on photos – the quiet way to name the product.</p></div>
       <div class="shot"><img src="img/C6.jpg" alt="Woman in a quilted jacket on a forest path" loading="lazy"><span class="note">heavy quilt,<br>worn in</span><svg width="70" height="60" viewBox="0 0 70 60" aria-hidden="true"><path d="M64 4 C 40 10, 22 26, 12 50 M12 50 L 8 38 M12 50 L 22 44" fill="none" stroke="#FBF6EC" stroke-width="2" stroke-linecap="round"/></svg></div></div>
   </div>
  </div>
@@ -1092,13 +1093,13 @@ input[type=range]{width:100%;accent-color:var(--pine)}
   <p class="rv" style="font-size:15.5px">Everything around the garment: tags, social and the shop. For anything printed or sewn onto the garment itself, see <a href="#print">14 · Print &amp; placement</a>.</p>
   <div class="apps">
     <div class="app rv"><span class="lbl">Swing tag · kraft card, one ink, fabric first</span>
-      <div class="swing"><div class="card"><img src="logo/wordmark-soot-1c.png" alt="Drift wordmark in one colour"><div class="fs">Field notes – No. 001<br>The heavy tee</div></div><div class="card back"><div class="story">260gsm organic cotton – made to be worn in.</div><div class="fs">Size M · £38<br>Pre-shrunk · twin-needle</div></div></div>
+      <div class="swing"><div class="card"><img src="logo/wordmark-soot-1c.png" alt="Drift wordmark in one colour"><div class="fs">Field notes – No.&nbsp;001<br>The heavy tee</div></div><div class="card back"><div class="story">260gsm organic cotton – made to be worn in.</div><div class="fs">Size M · £38<br>Pre-shrunk · twin-needle</div></div></div>
       <p style="font-size:14px">Hung from the hem tab with natural cord. Kraft card, Soot ink, no lamination.</p></div>
     <div class="app rv"><span class="lbl">Social · grainy photo, or field notes on Oatmeal</span>
-      <div class="social"><div class="post grain dk"><img src="img/A7.jpg" alt="Tin mug by a campfire" loading="lazy"><div class="cap">First light, second coffee.</div></div><div class="post fn"><div class="fieldnote">Field notes – No. 004<br>New in</div><h5>The heavy<br>pocket tee</h5><img src="logo/mono-soot.png" alt="Drift monogram"></div></div></div>
+      <div class="social"><div class="post grain dk"><img src="img/A7.jpg" alt="Tin mug by a campfire" loading="lazy"><div class="cap">First light, second coffee.</div></div><div class="post fn"><div class="fieldnote">Field notes – No.&nbsp;004<br>New in</div><h5>The heavy<br>pocket tee</h5><img src="logo/mono-soot.png" alt="Drift monogram"></div></div></div>
     <div class="app rv wide"><span class="lbl">Web · product page <span class="prop">Proposed</span></span>
       <div class="web"><div class="top"><img src="logo/wordmark-soot.png" alt="Drift"><span><b>Shop</b><b>Journal</b><b>Bag (0)</b></span></div>
-        <div class="pd"><div class="pshot"><svg viewBox="0 0 300 330" role="img" aria-label="Illustration of the tee from the back: Pine cotton with a circular sea-and-hills print"><path d="M104 18 C 120 24, 180 24, 196 18 L 262 46 L 292 112 L 248 128 L 236 104 L 238 306 C 190 314, 110 314, 62 306 L 64 104 L 52 128 L 8 112 L 38 46 Z" fill="#2F3B30"/><path d="M104 18 C 120 26, 180 26, 196 18" fill="none" stroke="rgba(230,221,203,.35)" stroke-width="3"/><g style="--ink:#E6DDCB"><use href="#artA" transform="translate(104 52) scale(.46)"/></g><image href="logo/wordmark-oat-1c.png" x="142" y="146" width="16" height="12.7"/></svg><span>Placeholder · replace with product photography</span></div><div><h5>The Heavy Tee · Low Sun</h5><span class="pr">£38</span><span class="meta">260gsm organic cotton in Pine. Large print on the back, a small companion on the chest. Cut long enough to stay put.</span><button class="btn main" type="button" id="add">Add to bag</button><button class="btn sec" type="button">Size guide</button></div></div></div></div>
+        <div class="pd"><div class="pshot"><svg viewBox="0 0 300 330" role="img" aria-label="Illustration of the tee from the back: Pine cotton with a circular sea-and-hills print"><path d="M104 18 C 120 24, 180 24, 196 18 L 262 46 L 292 112 L 248 128 L 236 104 L 238 306 C 190 314, 110 314, 62 306 L 64 104 L 52 128 L 8 112 L 38 46 Z" fill="#2F3B30"/><path d="M104 18 C 120 26, 180 26, 196 18" fill="none" stroke="rgba(230,221,203,.35)" stroke-width="3"/><g style="--ink:#E6DDCB"><use href="#artA" transform="translate(104 52) scale(.46)"/></g><image href="logo/wordmark-oat-1c.png" x="142" y="146" width="16" height="12.7"/></svg><span>Placeholder · replace with product photography</span></div><div><h5>The Heavy Tee · Low Sun</h5><span class="pr">£38</span><span class="meta">260gsm organic cotton in Pine. Large print on the back, a small companion on the chest. Cut long enough to stay put.</span><button class="btn main" type="button" id="add">Add to bag</button><button class="btn ghost" type="button">Size guide</button></div></div></div></div>
   </div>
   <div class="place rv"><span class="label">Buttons</span><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button class="btn main" type="button">One main action</button><button class="btn sec" type="button">Default</button><button class="btn ghost" type="button">Secondary</button><button class="btn sec" type="button" disabled>Disabled</button></div><p style="font-size:14px;margin-top:10px">Ember deep with Paper text for the one main action per page; Pine for everything else.</p></div>
  </div>
@@ -1159,7 +1160,7 @@ input[type=range]{width:100%;accent-color:var(--pine)}
   </div>
   <ol class="prules rv" style="margin-top:18px">
    <li><div><b>One colour, three inks</b><span>Oatmeal on dark garments; Soot or Pine on light ones. Pick whichever the artwork already uses, so the sign-off adds no new ink. Use the Ember underline or full stop only when the artwork has no Ember of its own, so there's still only one Ember touch.</span></div></li>
-   <li><div><b>No numbers on garments</b><span>Numbering (“Field notes – No. 001”) lives on the swing tag only. It never appears in garment artwork or the sign-off.</span></div></li>
+   <li><div><b>No numbers on garments</b><span>Numbering (“Field notes – No.&nbsp;001”) lives on the swing tag only. It never appears in garment artwork or the sign-off.</span></div></li>
    <li><div><b>Always from master artwork</b><span>Never redrawn, set in a font, outlined or boxed. Centred under the art, with a gap of about the mark's own height.</span></div></li>
   </ol>
   <h3 class="rv">Where the brand can live</h3>
