@@ -6,13 +6,13 @@
 <title>Drift — Brand Guidelines</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&family=Oswald:wght@400;500;600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=Lora:ital,wght@0,400;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;1,8..60,300;1,8..60,400&family=Libre+Caslon+Text:ital,wght@0,400;1,400&family=Instrument+Serif:ital@0;1&family=EB+Garamond:ital,wght@0,400;1,400&family=Oswald:wght@400;500;600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
   --oat:#E6DDCB;--pine:#2F3B30;--mist:#8C9A9E;--soot:#3C3136;--ember:#DE6D45;
   --ember-text:#A5411D;--ember-deep:#BE4B22;--ember-light:#E58B6B;--body:#4F4047;--paper:#FBF6EC;
   --mist-text:#566266;--line:rgba(60,49,54,.18);--line-d:rgba(230,221,203,.2);
-  --display:'Oswald',sans-serif;--serif:'Fraunces',Georgia,serif;--sans:'Work Sans',system-ui,sans-serif;--hand:'Caveat',cursive;
+  --display:'Oswald',sans-serif;--serif:'Newsreader',Georgia,serif;--sans:'Work Sans',system-ui,sans-serif;--hand:'Caveat',cursive;
   --ease:cubic-bezier(.16,1,.3,1);
   --gutter:clamp(20px,4vw,64px);--rail:232px;
   --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
@@ -645,6 +645,18 @@ input[type=range]{width:100%;accent-color:var(--pine)}
 .dd p{font-size:15.5px;margin-top:6px}
 .dd p:first-child{margin-top:0}
 @media (max-width:900px){.ppv,.prules,.sign,.boards{grid-template-columns:1fr}.plc{grid-template-columns:1fr 1fr}.sign>div{grid-template-columns:1fr}}
+
+.fpick{margin-top:34px}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:14px}
+.fcard{background:var(--oat);border:1px solid var(--line);border-radius:4px;padding:20px 20px 16px;display:flex;flex-direction:column;gap:6px;text-align:left;transition:border-color .3s,background .3s}
+.fcard:hover{border-color:var(--soot)}
+.fcard[aria-pressed=true]{border-color:var(--soot);background:var(--paper);box-shadow:inset 0 0 0 1px var(--soot)}
+.fcard .fn{font-family:var(--display);text-transform:uppercase;letter-spacing:.12em;font-size:12px;color:var(--body);display:flex;justify-content:space-between;gap:8px}
+.fcard .fn em{font-style:normal;color:var(--ember-text)}
+.fcard .fr1{font-size:24px;line-height:1.25;color:var(--soot)}
+.fcard .fr2{font-size:24px;line-height:1.25;font-style:italic;color:var(--soot)}
+.fcard .fr3{font-size:15px;line-height:1.5;color:var(--body)}
+.fcard .fw{font-size:12.5px;color:var(--mist-text);margin-top:4px;font-family:var(--sans)}
 </style>
 </head>
 <body>
@@ -975,16 +987,19 @@ input[type=range]{width:100%;accent-color:var(--pine)}
   <div class="tester rv">
     <input id="tt" value="Go the long way." aria-label="Type a line to preview" maxlength="80">
     <div class="row"><div class="who"><b>Display</b><span>Oswald · headlines, labels</span></div><div class="s d" data-tt>Go the long way.</div></div>
-    <div class="row"><div class="who"><b>Editorial</b><span>Fraunces · statements, stories</span></div><div class="s e" data-tt>Go the long way.</div></div>
+    <div class="row"><div class="who"><b>Editorial</b><span><i data-ef>Newsreader</i> · statements, stories</span></div><div class="s e" data-tt>Go the long way.</div></div>
     <div class="row"><div class="who"><b>Body</b><span>Work Sans · product and practical</span></div><div class="s b" data-tt>Go the long way.</div></div>
     <div class="row"><div class="who"><b>Accent</b><span>Caveat · one to three words</span></div><div class="s h" data-tt>Go the long way.</div></div>
   </div>
+  <h3 class="rv">Editorial font options <span class="prop">Proposed</span></h3>
+  <p class="rv">Choose a face for the editorial voice. It changes the whole page straight away, including the italics. Every option is a free Google Font (SIL Open Font Licence) with a true italic.</p>
+  <div class="fpick rv"><div class="fgrid" id="fgrid" role="group" aria-label="Editorial font options"></div></div>
   <h3 class="rv">Type scale <span class="prop">Proposed</span></h3>
   <table class="scale rv"><thead><tr><th>Level</th><th>Print pt</th><th>Web px</th><th>Face</th><th>Tracking · case</th></tr></thead><tbody>
    <tr><td>Hero</td><td>48–72</td><td>56–80</td><td>Oswald SemiBold</td><td>+1% · capitals</td></tr>
    <tr><td>Heading 1</td><td>28</td><td>36</td><td>Oswald SemiBold</td><td>+2% · capitals</td></tr>
    <tr><td>Heading 2</td><td>18</td><td>24</td><td>Oswald Medium</td><td>+4% · capitals</td></tr>
-   <tr><td>Statement</td><td>16–20</td><td>20–24</td><td>Fraunces Regular</td><td>0 · sentence</td></tr>
+   <tr><td>Statement</td><td>16–20</td><td>20–24</td><td><i data-ef style="font-style:normal">Newsreader</i> Regular</td><td>0 · sentence</td></tr>
    <tr><td>Body</td><td>9.5–11</td><td>16–17</td><td>Work Sans Regular</td><td>0 · sentence</td></tr>
    <tr><td>Label / field note</td><td>7–9</td><td>11–13</td><td>Oswald Medium</td><td>+18–20% · capitals</td></tr>
    <tr><td>Accent</td><td>14–24</td><td>20–28</td><td>Caveat Medium</td><td>0 · as written</td></tr>
@@ -1448,6 +1463,23 @@ watch();onScroll();
  $$('#psign button').forEach(b=>b.onclick=()=>{$$('#psign button').forEach(x=>x.setAttribute('aria-pressed',x===b));$$('#ppv .so').forEach(im=>im.style.opacity=im.dataset.s===b.dataset.s?1:0)});
  $$('#pcol button').forEach(b=>b.onclick=()=>col(b));col($('#pcol button'));
  $('#pmeas').onchange=e=>pv.classList.toggle('meas',e.target.checked);
+})();
+
+/* editorial font picker */
+(function(){const g=$('#fgrid');if(!g)return;
+ const F=[['Newsreader','Warm and bookish, with a lively italic. Made for long reading.','Recommended'],
+  ['Lora','Soft, calligraphic italic. Friendly and easy.',''],
+  ['Source Serif 4','Clean and sturdy. The most neutral of the set.',''],
+  ['Libre Caslon Text','Classic book type. A little more heritage.',''],
+  ['Instrument Serif','Condensed and elegant. Best for short statements, not paragraphs.',''],
+  ['EB Garamond','Refined and light. Needs larger sizes to stay legible.',''],
+  ['Fraunces','The original. Soft and quirky; its italic is the weak spot.','Previous']];
+ const q=s=>"'"+s+"',Georgia,serif";
+ g.innerHTML=F.map(f=>`<button type="button" class="fcard" data-f="${f[0]}" aria-pressed="false" style="--ff:${q(f[0])}"><span class="fn">${f[0]}<em>${f[2]}</em></span><span class="fr1" style="font-family:var(--ff)">Go the long way.</span><span class="fr2" style="font-family:var(--ff)">Pull up a chair.</span><span class="fr3" style="font-family:var(--ff)">Heavy cotton that holds its shape, and a cut that stays put when you reach for another log.</span><span class="fw">${f[1]}</span></button>`).join('');
+ function set(n,save){document.documentElement.style.setProperty('--serif',q(n));$$('[data-ef]').forEach(e=>e.textContent=n);$$('.fcard').forEach(c=>c.setAttribute('aria-pressed',c.dataset.f===n));if(save){try{localStorage.setItem('driftSerif',n)}catch(e){}}}
+ let cur='Newsreader';try{const v=localStorage.getItem('driftSerif');if(v&&F.some(f=>f[0]===v))cur=v}catch(e){}
+ $$('.fcard').forEach(c=>c.onclick=()=>{set(c.dataset.f,true);toast('Editorial font: '+c.dataset.f)});
+ set(cur,false);
 })();
 </script>
 </body>
