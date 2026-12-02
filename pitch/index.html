@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Drift: investor pitch</title>
+<meta name="description" content="Drift is a UK heavyweight clothing brand starting with T-shirts. Investor pitch, December 2026.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;1,400&family=Oswald:wght@400;500;600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --oat:#E6DDCB;--pine:#2F3B30;--mist:#8C9A9E;--soot:#3C3136;--ember:#DE6D45;
+  --ember-text:#A5411D;--ember-light:#E58B6B;--body:#4F4047;--paper:#FBF6EC;--ink:#231B1F;
+  --display:'Oswald','Arial Narrow',sans-serif;--serif:'Libre Caslon Text',Georgia,serif;--sans:'Work Sans',system-ui,sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);--ease-io:cubic-bezier(.45,0,.25,1);
+  --on-dark:rgba(230,221,203,.78);
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#1d1a1c;overflow:hidden}
+body{font-family:var(--sans);color:var(--body);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+::selection{background:var(--ember);color:var(--ink)}
+:focus-visible{outline:3px solid var(--ember);outline-offset:4px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform:translate(-50%,-50%);transform-origin:center;overflow:hidden;background:var(--pine)}
+
+/* ---------- slides ---------- */
+.slide{position:absolute;inset:0;padding:120px 128px 0;opacity:0;visibility:hidden;transition:opacity .8s var(--ease-io),visibility 0s .8s;overflow:hidden}
+.slide.on{opacity:1;visibility:visible;transition-delay:0s;z-index:2}
+.slide::after{content:"";position:absolute;inset:0;background-image:var(--grain);opacity:.2;mix-blend-mode:multiply;pointer-events:none}
+.dk::after{mix-blend-mode:soft-light;opacity:.38}
+.oat{background:var(--oat);color:var(--body)}
+.pine{background:var(--pine);color:var(--on-dark)}
+.soot{background:var(--soot);color:var(--on-dark)}
+.emb{background:var(--ember);color:var(--ink)}
+.emb::after{opacity:.28}
+
+h2{font-family:var(--display);font-weight:600;text-transform:uppercase;font-size:88px;line-height:1.02;letter-spacing:.01em;text-wrap:balance;max-width:1500px}
+.oat h2{color:var(--soot)}
+.pine h2,.soot h2{color:var(--oat)}
+h3{font-family:var(--display);font-weight:500;text-transform:uppercase;letter-spacing:.04em;font-size:44px;line-height:1.1}
+.oat h3{color:var(--soot)}.pine h3,.soot h3{color:var(--oat)}
+p{font-size:34px;line-height:1.45;max-width:30em}
+.serif{font-family:var(--serif);font-weight:400;line-height:1.32}
+.note{position:absolute;left:128px;bottom:78px;font-size:24px;line-height:1.35;max-width:1300px;color:var(--body)}
+.pine .note,.soot .note{color:var(--on-dark)}
+.ph{color:var(--ember-text);font-weight:500}
+.pine .ph,.soot .ph{color:var(--ember-light)}
+.emb .ph{color:var(--ink)}
+.hair{height:1px;background:rgba(60,49,54,.28)}
+.pine .hair,.soot .hair{background:rgba(230,221,203,.26)}
+
+/* ---------- the one recurring gesture: a hand-drawn Ember stroke ---------- */
+.u{position:relative;display:inline-block;white-space:nowrap}
+.u svg{position:absolute;left:-2%;bottom:-.16em;width:104%;height:.26em;overflow:visible;pointer-events:none}
+.u path{fill:none;stroke:var(--ember);stroke-width:8;stroke-linecap:round}
+.u svg{clip-path:inset(-20% 0 -20% 0)}
+
+/* ---------- motion: authored per slide, content visible by default ---------- */
+@keyframes rise{from{opacity:0;transform:translateY(28px);filter:blur(7px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes wipeUp{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes drift{from{transform:scale(1.03) translate3d(0,0,0)}to{transform:scale(1.11) translate3d(-1.4%,-1%,0)}}
+@keyframes dim{to{opacity:.5}}
+@keyframes pop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
+.on .rise{animation:rise 1.1s var(--ease) var(--d,0s) both}
+.on .fade{animation:fade 1.2s var(--ease-io) var(--d,0s) both}
+.on .wipe{animation:wipe 1.4s var(--ease-io) var(--d,0s) both}
+.on .wipeUp{animation:wipeUp 1.3s var(--ease) var(--d,0s) both}
+.on .grow{transform-origin:left center;animation:grow 1.3s var(--ease) var(--d,0s) both}
+.on .u svg{animation:wipe 1s var(--ease-io) var(--d,.6s) both}
+.on .pop{animation:pop .7s var(--ease) var(--d,0s) both}
+
+/* ---------- 1 cover ---------- */
+.cover{background:#14181a;padding:0}
+.cover .bg{position:absolute;inset:-4%;background:url(assets/A1.jpg) center 62%/cover;filter:saturate(.85) brightness(.62)}
+.on.cover .bg{animation:drift 26s ease-in-out infinite alternate}
+.cover .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,22,22,.42),rgba(18,22,22,.05) 38%,rgba(18,22,22,.6))}
+.cover .wm{position:absolute;left:50%;top:92px;width:780px;margin-left:-390px}
+.cover .lede{position:absolute;left:50%;top:742px;width:900px;margin-left:-450px;text-align:center;color:var(--oat);font-size:48px;max-width:none}
+.cover .foot{max-width:none;position:absolute;left:128px;right:128px;bottom:84px;display:flex;justify-content:space-between;font-size:26px;letter-spacing:.14em;text-transform:uppercase;color:var(--on-dark)}
+
+/* ---------- 2 gap ---------- */
+.ledger{position:absolute;left:128px;right:128px;top:400px}
+.ledger .row{display:grid;grid-template-columns:860px 1fr;align-items:center;height:118px;border-top:1px solid rgba(60,49,54,.28)}
+.ledger .row:last-child{border-bottom:1px solid rgba(60,49,54,.28)}
+.ledger .nm{font-family:var(--display);font-weight:600;text-transform:uppercase;font-size:64px;line-height:1;color:var(--soot)}
+.ledger .nm span{position:relative;display:inline-block}
+.ledger .nm span::after{content:"";position:absolute;left:-1%;right:-1%;top:52%;height:6px;border-radius:4px;background:var(--ember);transform-origin:left;transform:rotate(-.8deg)}
+.on .ledger .nm span::after{animation:grow 1s var(--ease) var(--d) both}
+.on .ledger .nm span{animation:dim .8s ease-out calc(var(--d) + .55s) forwards}
+.ledger .dt{font-size:36px;line-height:1.3;color:var(--body)}
+
+/* ---------- 3 customer ---------- */
+.cust .txt{position:absolute;left:128px;top:120px;width:960px}
+.cust .big{font-size:48px;margin-top:44px;color:var(--oat);max-width:none}
+.cust .list{position:absolute;left:128px;top:660px;width:900px}
+.cust .list p{color:var(--oat);font-size:34px;padding:22px 0;border-top:1px solid rgba(230,221,203,.26);max-width:none}
+.cust .list p:last-child{border-bottom:1px solid rgba(230,221,203,.26)}
+.cust .ph-img{position:absolute;right:0;top:0;width:700px;height:1080px;overflow:hidden}
+.cust .ph-img img{width:100%;height:100%;object-fit:cover;filter:saturate(.85) brightness(.8)}
+.cust .cap{position:absolute;right:40px;bottom:78px;font-size:24px;color:var(--oat);text-shadow:0 1px 14px rgba(0,0,0,.6);z-index:3}
+
+/* ---------- 4 statement ---------- */
+.stmt .big{position:absolute;left:128px;top:150px;width:1500px;font-family:var(--serif);font-style:italic;font-size:132px;line-height:1.08;color:var(--ink);max-width:none;text-wrap:balance}
+.stmt .sub{text-wrap:balance;position:absolute;left:128px;top:620px;width:1100px;font-size:38px;line-height:1.4;color:var(--ink)}
+.stmt .note{color:var(--ink)}
+
+/* ---------- 5 buyers ---------- */
+.bars{position:absolute;left:128px;right:128px;top:350px}
+.bars .b{display:grid;grid-template-columns:1fr;margin-bottom:18px}
+.bars .lb{font-size:32px;line-height:1.25;color:var(--soot);margin-bottom:8px;max-width:none}
+.bars .lb em{font-style:normal;font-weight:600}
+.bars .tr{position:relative;height:30px;background:rgba(60,49,54,.12)}
+.bars .fl{position:absolute;left:0;top:0;bottom:0;background:var(--pine);transform-origin:left}
+.bars .fl.lo{background:var(--mist)}
+.bars .v{position:absolute;top:50%;transform:translateY(-50%);margin-left:20px;font-family:var(--display);font-weight:600;font-size:44px;color:var(--soot)}
+.bars .src{font-size:22px;color:var(--body);margin-top:4px;max-width:none}
+.take{position:absolute;left:128px;top:870px;font-size:44px;color:var(--soot);max-width:1500px}
+
+/* ---------- 6 feelings ---------- */
+.feel{position:absolute;left:128px;right:128px;top:380px}
+.feel .r{display:grid;grid-template-columns:660px 1fr;align-items:baseline;padding:22px 0;border-top:1px solid rgba(230,221,203,.22)}
+.feel .r:last-child{border-bottom:1px solid rgba(230,221,203,.22)}
+.feel .n{font-family:var(--display);font-weight:500;text-transform:uppercase;letter-spacing:.03em;font-size:46px;color:var(--on-dark)}
+.feel .f{font-family:var(--serif);font-style:italic;font-size:42px;color:var(--on-dark)}
+.feel .me{padding:30px 0;border-top:1px solid var(--ember)}
+.feel .me .n{font-size:64px;color:var(--paper);font-weight:600}
+.feel .me .f{font-size:56px;color:var(--paper)}
+
+/* ---------- 7 heart ---------- */
+.heart .big{position:absolute;left:128px;top:130px;width:980px;font-family:var(--serif);font-size:96px;line-height:1.1;color:var(--paper);max-width:none}
+.heart .sub{position:absolute;left:128px;top:600px;width:880px;font-size:38px;color:var(--on-dark)}
+.heart .sub + .sub{top:790px}
+.heart .ph-s{position:absolute;top:130px;width:210px;height:720px;overflow:hidden}
+.heart .ph-s img{width:100%;height:100%;object-fit:cover;filter:saturate(.85) brightness(.82)}
+.heart .cap{position:absolute;right:128px;top:880px;font-size:24px;color:var(--on-dark)}
+
+/* ---------- 8 garment ---------- */
+.cols{position:absolute;left:128px;right:128px;top:360px;display:grid;grid-template-columns:repeat(3,1fr);gap:72px}
+.cols .c .ln{height:3px;background:var(--soot);margin-bottom:34px}
+.cols .c h3{min-height:98px}
+.cols .c p{font-size:34px;margin-top:22px;color:var(--body)}
+.cols .c p b{font-weight:600;color:var(--soot)}
+
+/* ---------- 9 price + 10 per wear (shared chart) ---------- */
+.axis{position:absolute;left:128px;right:128px;top:380px}
+.rng{position:relative;height:84px;border-bottom:1px solid rgba(230,221,203,.14)}
+.rng .l{position:absolute;left:0;top:50%;transform:translateY(-50%);width:600px;font-size:34px;color:var(--on-dark);max-width:none}
+.rng .tr{position:absolute;left:640px;right:0;top:0;bottom:0}
+.rng .bar{position:absolute;top:22px;height:40px;background:var(--mist);transform-origin:left}
+.rng.me .bar{background:var(--ember)}
+.rng.me .l{color:var(--paper);font-weight:600}
+.rng .v{position:absolute;top:50%;transform:translateY(-50%);font-family:var(--display);font-weight:500;font-size:34px;color:var(--oat);white-space:nowrap}
+.ticks{position:absolute;left:768px;right:128px;top:304px;height:540px;pointer-events:none}
+.ticks i{position:absolute;top:0;bottom:0;width:1px;background:rgba(230,221,203,.12)}
+.tkl{position:absolute;top:870px;font-size:24px;color:var(--on-dark);transform:translateX(-50%)}
+.pw .row{margin-bottom:56px}
+.pw .row .lb{font-size:38px;color:var(--soot);margin-bottom:14px;max-width:none}
+.pw .row .lb b{font-weight:600}
+.pw .tr{position:relative;height:96px;background:rgba(60,49,54,.1)}
+.pw .fl{position:absolute;left:0;top:0;bottom:0;background:var(--mist);transform-origin:left}
+.pw .me .fl{background:var(--pine)}
+.pw .v{position:absolute;left:28px;top:50%;transform:translateY(-50%);font-family:var(--display);font-weight:600;font-size:56px;color:var(--paper);letter-spacing:.02em}
+.pw .row:first-child .v{color:var(--ink)}
+.tagi{display:inline-block;font-family:var(--display);font-weight:500;text-transform:uppercase;letter-spacing:.08em;font-size:28px;color:var(--ember-text);border:2px solid var(--ember-text);padding:6px 16px;margin-top:6px}
+
+/* ---------- 11 route ---------- */
+.track{position:absolute;left:128px;right:128px;top:396px;height:4px}
+.track .line{position:absolute;inset:0;background:rgba(230,221,203,.4);transform-origin:left}
+.track .nd{position:absolute;top:-12px;width:28px;height:28px;border-radius:50%;background:var(--ember)}
+.steps{position:absolute;left:128px;right:128px;top:440px;display:grid;grid-template-columns:repeat(3,1fr);gap:72px}
+.steps p{font-size:32px;margin-top:14px;color:var(--on-dark)}
+.towns{position:absolute;left:128px;right:128px;top:722px}
+.towns .q{font-family:var(--serif);font-style:italic;font-size:38px;color:var(--oat);margin-bottom:26px;max-width:none}
+.towns .t{display:flex;flex-wrap:wrap;gap:10px 44px;font-family:var(--display);font-weight:500;text-transform:uppercase;letter-spacing:.03em;font-size:34px;color:var(--on-dark)}
+.towns .t span{display:inline-flex;align-items:center;position:relative}
+.towns .t span::before{content:"";position:absolute;left:-26px;top:50%;width:9px;height:9px;margin-top:-4px;border-radius:50%;background:var(--ember)}
+.towns .t span:first-child::before,.towns .t span.f::before{display:none}
+.towns .t .brk{flex-basis:100%;height:0}
+
+/* ---------- 12 status ---------- */
+.two{position:absolute;left:128px;right:128px;top:370px;display:grid;grid-template-columns:1fr 1fr;gap:96px}
+.two h3{margin-bottom:22px;padding-bottom:20px;border-bottom:3px solid var(--soot)}
+.two ul{list-style:none}
+.two li{display:grid;grid-template-columns:48px 1fr;gap:20px;align-items:start;font-size:34px;line-height:1.3;padding:15px 0;border-bottom:1px solid rgba(60,49,54,.22);color:var(--body)}
+.two svg{width:40px;height:40px;margin-top:2px;overflow:visible}
+.two .ok path{fill:none;stroke:var(--pine);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.two .todo circle{fill:none;stroke:var(--ember-text);stroke-width:4}
+.on .two .ok path{stroke-dasharray:1;stroke-dashoffset:0;animation:tick .7s var(--ease-io) var(--d,0s) both}
+@keyframes tick{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+
+/* ---------- 13 roadmap ---------- */
+.rm{position:absolute;left:128px;right:128px;top:380px;display:grid;grid-template-columns:repeat(4,1fr);gap:44px}
+.rm .ph-line{height:4px;background:var(--ember);margin-bottom:26px}
+.rm h3{font-size:40px}
+.rm .dt{font-size:26px;margin:8px 0 20px;max-width:none}
+.rm ul{list-style:none}
+.rm li{font-size:32px;line-height:1.3;padding:12px 0;border-top:1px solid rgba(230,221,203,.2);color:var(--oat)}
+
+/* ---------- 14 risks ---------- */
+.risk{position:absolute;left:128px;right:128px;top:330px}
+.risk .r{display:grid;grid-template-columns:720px 1fr;gap:40px;align-items:center;min-height:128px;border-top:1px solid rgba(60,49,54,.28);padding:12px 0}
+.risk .r:last-child{border-bottom:1px solid rgba(60,49,54,.28)}
+.risk .k{font-family:var(--display);font-weight:600;text-transform:uppercase;font-size:40px;line-height:1.08;color:var(--soot)}
+.risk .a{font-size:31px;line-height:1.35;color:var(--body);max-width:none}
+
+/* ---------- 15 team ---------- */
+.team{position:absolute;left:128px;right:128px;top:380px;display:grid;grid-template-columns:1fr 1fr;gap:120px}
+.team .nm{font-family:var(--display);font-weight:600;text-transform:uppercase;font-size:104px;line-height:1;color:var(--oat);margin:22px 0 20px}
+.team .rl{font-family:var(--serif);font-style:italic;font-size:44px;color:var(--on-dark);margin-bottom:22px;max-width:none}
+.team p{font-size:34px}
+.team .more{grid-column:1/-1}
+
+/* ---------- 16 ask ---------- */
+.ask h2{font-size:80px;max-width:1000px}
+.ask .terms{position:absolute;left:128px;top:445px;font-size:34px;max-width:900px}
+.ask .wm2{position:absolute;left:96px;top:600px;width:340px}
+.ask .tg{position:absolute;left:128px;top:850px;font-family:var(--serif);font-size:46px;color:var(--paper);max-width:none}
+.ask .ct{position:absolute;left:128px;top:928px;font-size:30px;max-width:none}
+.use{position:absolute;left:1100px;right:128px;top:150px}
+.use .h{font-family:var(--serif);font-style:italic;font-size:36px;color:var(--on-dark);padding-bottom:18px;max-width:none}
+.use .r{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:26px 0;border-top:1px solid rgba(230,221,203,.26);font-size:34px;color:var(--oat)}
+.use .r:last-child{border-bottom:1px solid rgba(230,221,203,.26)}
+.use .r b{font-weight:500;white-space:nowrap}
+
+/* ---------- chrome ---------- */
+.ui{position:absolute;left:0;right:0;bottom:0;height:66px;z-index:10;display:flex;align-items:center;justify-content:flex-end;gap:18px;padding:0 128px 0 0;pointer-events:none}
+.ui button,.ui .cnt{pointer-events:auto}
+.cnt{font-family:var(--display);font-weight:500;font-size:26px;letter-spacing:.12em;color:var(--oat);opacity:.9;min-width:130px;text-align:right;text-shadow:0 0 14px rgba(0,0,0,.45)}
+.nav{width:54px;height:54px;border:1px solid rgba(230,221,203,.5);border-radius:50%;color:var(--oat);display:grid;place-items:center;background:rgba(29,26,28,.35);transition:background .3s var(--ease-io),border-color .3s}
+.nav:hover{background:rgba(222,109,69,.9);border-color:var(--ember);color:var(--ink)}
+.nav svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.lt .cnt{color:var(--soot);text-shadow:none}
+.lt .nav{border-color:rgba(60,49,54,.55);color:var(--soot);background:rgba(230,221,203,.6)}
+.lt .nav:hover{color:var(--ink)}
+.prog{position:absolute;left:0;bottom:0;height:5px;width:100%;background:rgba(230,221,203,.14);z-index:11}
+.prog i{display:block;height:100%;width:100%;background:var(--ember);transform-origin:left;transform:scaleX(0);transition:transform .9s var(--ease)}
+.rot{display:none;position:fixed;inset:0;z-index:50;background:var(--pine);color:var(--oat);flex-direction:column;align-items:center;justify-content:center;gap:28px;text-align:center;padding:32px}
+.rot p{font-family:var(--serif);font-size:24px;max-width:18em}
+.rot button{font-family:var(--display);text-transform:uppercase;letter-spacing:.1em;border:1px solid var(--oat);padding:12px 22px;font-size:16px}
+@media (max-aspect-ratio:1/1) and (max-width:900px){.rot:not(.gone){display:flex}}
+body.still *,body.still *::after{animation:none!important;transition:none!important}
+body.boot .slide{transition:none!important}
+@media (prefers-reduced-motion:reduce){
+  .on .rise,.on .fade,.on .wipe,.on .wipeUp,.on .grow,.on .pop,.on .u svg,.on.cover .bg,.on .ledger .nm span::after,.on .ledger .nm span,.on .two .ok path{animation:none!important}
+  .slide{transition:none}
+}
+</style>
+</head>
+<body>
+<div id="stage" role="region" aria-roledescription="presentation" aria-label="Drift investor pitch">
+
+<!-- 1 -->
+<section class="slide cover dk" aria-label="Cover">
+  <div class="bg"></div><div class="shade"></div>
+  <img class="wm wipe" src="assets/wordmark-oat.png" alt="drift">
+  <p class="lede rise" style="--d:1.5s">Heavyweight clothing for the warmth you share, out there and back home.</p>
+  <p class="foot fade" style="--d:2.2s"><span>Investor pitch &middot; December 2026</span><span>Pre-launch &middot; UK</span></p>
+</section>
+
+<!-- 2 -->
+<section class="slide oat" aria-label="The gap">
+  <h2 class="rise">The middle of men&rsquo;s clothing has emptied&nbsp;out.</h2>
+  <div class="ledger">
+    <div class="row rise" style="--d:.4s"><div class="nm"><span style="--d:1.2s">Burton</span></div><div class="dt">Part of 444 Arcadia store closures, 2020&ndash;21</div></div>
+    <div class="row rise" style="--d:.55s"><div class="nm"><span style="--d:1.8s">Austin Reed</span></div><div class="dt">120 shops closed, 2016</div></div>
+    <div class="row rise" style="--d:.7s"><div class="nm"><span style="--d:2.4s">Department stores</span></div><div class="dt">83% of UK department stores lost in five years</div></div>
+    <div class="row rise" style="--d:.85s"><div class="nm"><span style="--d:3s">Ted Baker</span></div><div class="dt">46 UK stores closed, 2024</div></div>
+  </div>
+  <p class="note fade" style="--d:3.2s">Drift market research, 2026. <span class="ph">[Sources to confirm before sending]</span></p>
+</section>
+
+<!-- 3 -->
+<section class="slide pine dk cust" aria-label="The customer">
+  <div class="txt">
+    <h2 class="rise">He is still out&nbsp;there.</h2>
+    <p class="serif big rise" style="--d:.5s">Drift starts with the men who used to shop at Burton, and the men who buy from sportswear stores or supermarkets because they feel they have no other option.</p>
+  </div>
+  <div class="list">
+    <p class="rise" style="--d:1.1s">Aged 25&ndash;55, centred on 30&ndash;45.</p>
+    <p class="rise" style="--d:1.3s">UK first, outside London and the big cities.</p>
+    <p class="rise" style="--d:1.5s">Would rather buy one good thing than three poor ones.</p>
+  </div>
+  <div class="ph-img wipe" style="--d:.2s"><img src="assets/B5.jpg" alt="A couple and their dog walking along a misty beach"></div>
+  <p class="cap fade" style="--d:1.8s">Mood reference, not Drift photography</p>
+</section>
+
+<!-- 4 -->
+<section class="slide emb stmt" aria-label="The market">
+  <p class="big rise">Every Drift sale is taken from someone else.</p>
+  <p class="sub rise" style="--d:.9s">UK menswear is a &pound;15.6bn market growing about 2% a year. We don&rsquo;t count on growth. We win on fit and fabric you can feel.</p>
+  <p class="note fade" style="--d:1.6s">Mintel, UK Menswear 2024. GlobalData, UK Menswear to 2030.</p>
+</section>
+
+<!-- 5 -->
+<section class="slide oat" aria-label="What buyers say">
+  <h2 class="rise">Buyers say they want things to&nbsp;last.</h2>
+  <div class="bars">
+    <div class="b"><p class="lb rise" style="--d:.4s"><em>Men</em> who say they&rsquo;ll spend more on quality clothes that last</p>
+      <div class="tr"><div class="fl grow" style="width:70%;--d:.6s"></div><span class="v fade" style="left:70%;--d:1.4s">70%</span></div><p class="src">Mintel</p></div>
+    <div class="b"><p class="lb rise" style="--d:.6s"><em>UK adults</em> who now think about cost per wear</p>
+      <div class="tr"><div class="fl grow" style="width:70%;--d:.8s"></div><span class="v fade" style="left:70%;--d:1.6s">7 in 10</span></div><p class="src">Just Style, 2026</p></div>
+    <div class="b"><p class="lb rise" style="--d:.8s">Name <em>fit</em> as the most important thing when trying clothes on</p>
+      <div class="tr"><div class="fl grow" style="width:41%;--d:1s"></div><span class="v fade" style="left:41%;--d:1.8s">41%</span></div><p class="src">JD Sports survey</p></div>
+    <div class="b"><p class="lb rise" style="--d:1s">Chose the most <em>ethical</em> option regardless of cost</p>
+      <div class="tr"><div class="fl lo grow" style="width:12%;--d:1.2s"></div><span class="v fade" style="left:12%;--d:2s">12%</span></div><p class="src">OnePoll for Zero100, 2026</p></div>
+  </div>
+  <p class="take rise" style="--d:2.4s;font-family:var(--serif);font-size:40px">So durability leads. Organic cotton and ethical making are the proof, not the headline.</p>
+  <p class="note fade" style="--d:2.8s">Different surveys, different questions: read as signals, not a ranking.</p>
+</section>
+
+<!-- 6 -->
+<section class="slide pine dk" aria-label="Where Drift sits">
+  <h2 class="rise">Every brand we admire owns a&nbsp;feeling.</h2>
+  <div class="feel">
+    <div class="r rise" style="--d:.5s"><div class="n">Rab, Montane</div><div class="f">Further, faster, harder</div></div>
+    <div class="r rise" style="--d:.7s"><div class="n">Fj&auml;llr&auml;ven</div><div class="f">Going slowly, treading carefully</div></div>
+    <div class="r rise" style="--d:.9s"><div class="n">Passenger</div><div class="f">Escaping the everyday</div></div>
+    <div class="r rise" style="--d:1.1s"><div class="n">FatFace, Weird Fish</div><div class="f">Weekend fun with family and friends</div></div>
+    <div class="r me rise" style="--d:1.7s"><div class="n">Drift</div><div class="f"><span class="u">Who&rsquo;s there when you get back to the fire<svg viewBox="0 0 400 20" preserveAspectRatio="none" style="--d:2.6s"><path d="M3 12 C90 4 210 17 397 8" vector-effect="non-scaling-stroke"/></svg></span></div></div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="slide soot dk heart" aria-label="The idea">
+  <p class="big rise">To drift is to move without hurry.</p>
+  <p class="sub rise" style="--d:.8s">Following the coast road, letting the day decide, staying a bit longer by the fire.</p>
+  <p class="sub rise" style="--d:1.1s">Shared warmth is the heart. The fire on the beach and the sofa at home carry the same feeling.</p>
+  <div class="ph-s wipeUp" style="left:1114px;--d:.3s"><img src="assets/A3.jpg" alt="Hands warming at a fire at golden hour"></div>
+  <div class="ph-s wipeUp" style="left:1348px;top:130px;--d:.55s"><img src="assets/B1.jpg" alt="A woman wrapped in a blanket with a mug on a lamp-lit porch"></div>
+  <div class="ph-s wipeUp" style="left:1582px;top:130px;--d:.8s"><img src="assets/C3.jpg" alt="A lantern lit on a wooden table"></div>
+  <p class="cap fade" style="--d:1.8s">Mood references, not Drift photography</p>
+</section>
+
+<!-- 8 -->
+<section class="slide oat" aria-label="The product">
+  <h2 class="rise">The garment is the&nbsp;proof.</h2>
+  <div class="cols">
+    <div class="c"><div class="ln grow" style="--d:.4s"></div><h3 class="rise" style="--d:.5s">Fabric you can feel</h3><p class="rise" style="--d:.7s"><b>Heavyweight cotton.</b> 220&ndash;280gsm for tees. 380&ndash;450gsm and up for sweats and hoodies.</p><p class="rise" style="--d:.85s">Organic claims only once the certificates are on file.</p></div>
+    <div class="c"><div class="ln grow" style="--d:.6s"></div><h3 class="rise" style="--d:.7s">Fit you can feel</h3><p class="rise" style="--d:.9s"><b>Flattering on every frame.</b> Long enough to stay put. Hangs rather than clings.</p><p class="rise" style="--d:1.05s">Measurements in centimetres, and the same fit block every drop.</p></div>
+    <div class="c"><div class="ln grow" style="--d:.8s"></div><h3 class="rise" style="--d:.9s">Art you&rsquo;d keep</h3><p class="rise" style="--d:1.1s"><b>Hand-drawn ink art.</b> Large on the back, small on the chest. Never the brand name as the graphic.</p><p class="rise" style="--d:1.25s">Branding is a sewn tag or a small sign-off.</p></div>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="slide pine dk" aria-label="Price">
+  <h2 class="rise">Above Uniqlo. Below premium&nbsp;basics.</h2>
+  <div class="axis">
+    <div class="rng"><span class="l rise" style="--d:.4s">Uniqlo tee</span><div class="tr"><div class="bar grow" style="left:10.71%;width:3.57%;--d:.7s"></div><span class="v fade" style="left:15.6%;--d:1.4s">&pound;15&ndash;20</span></div></div>
+    <div class="rng me"><span class="l rise" style="--d:.55s">Drift tee</span><div class="tr"><div class="bar grow" style="left:25%;width:7.14%;--d:.85s"></div><span class="v fade" style="left:33.4%;--d:1.5s">&pound;35&ndash;45</span></div></div>
+    <div class="rng me"><span class="l rise" style="--d:.7s">Long-sleeve tees, heavy polos</span><div class="tr"><div class="bar grow" style="left:32.14%;width:7.14%;--d:1s"></div><span class="v fade" style="left:40.7%;--d:1.65s">&pound;45&ndash;55</span></div></div>
+    <div class="rng me"><span class="l rise" style="--d:.85s">Sweatshirts, hoodies</span><div class="tr"><div class="bar grow" style="left:53.57%;width:14.29%;--d:1.15s"></div><span class="v fade" style="left:69.2%;--d:1.8s">&pound;75&ndash;95</span></div></div>
+    <div class="rng me"><span class="l rise" style="--d:1s">Overshirts, workwear layers</span><div class="tr"><div class="bar grow" style="left:67.86%;width:25%;--d:1.3s"></div><span class="v fade" style="left:67.86%;transform:translate(-100%,-50%);margin-left:-16px;--d:1.95s">&pound;95&ndash;130</span></div></div>
+    <div class="rng"><span class="l rise" style="--d:1.15s">Premium basics</span><div class="tr"><div class="bar grow" style="left:53.57%;width:46.43%;opacity:.55;--d:1.45s"></div><span class="v fade" style="left:53.57%;margin-left:14px;--d:2.1s;color:var(--ink)">&pound;75+</span></div></div>
+  </div>
+  <p class="note fade" style="--d:2.5s">Indicative prices. We test the tee price against real unit costs before launch. Drift range in Ember.</p>
+</section>
+
+<!-- 10 -->
+<section class="slide oat pw" aria-label="Cost per wear">
+  <h2 class="rise">&pound;38 for 150 wears beats &pound;18 for&nbsp;40.</h2>
+  <div class="axis" style="top:400px">
+    <div class="row"><p class="lb rise" style="--d:.4s"><b>Everyday tee</b> &middot; &pound;18 over 40 wears</p><div class="tr"><div class="fl grow" style="width:100%;--d:.6s"></div><span class="v fade" style="--d:1.4s">45p a wear</span></div></div>
+    <div class="row me"><p class="lb rise" style="--d:.7s"><b>Drift tee</b> &middot; &pound;38 over 150 wears</p><div class="tr"><div class="fl grow" style="width:56%;--d:.9s"></div><span class="v fade" style="--d:1.7s">25p a wear</span></div></div>
+    
+  </div>
+  <p class="take rise" style="--d:2.2s;font-family:var(--serif);top:900px">These numbers are illustrative. We won&rsquo;t publish a wear-life figure until <span class="u">wash tests<svg viewBox="0 0 400 20" preserveAspectRatio="none" style="--d:3s"><path d="M3 12 C90 4 210 17 397 8" vector-effect="non-scaling-stroke"/></svg></span> back it.</p>
+</section>
+
+<!-- 11 -->
+<section class="slide pine dk" aria-label="Route to market">
+  <h2 class="rise">Online first, then pop-ups, then&nbsp;shops.</h2>
+  <div class="track"><div class="line grow" style="--d:.5s;animation-duration:1.8s"></div>
+    <i class="nd pop" style="left:0;--d:.6s"></i><i class="nd pop" style="left:50%;margin-left:-14px;--d:1.4s"></i><i class="nd pop" style="right:0;--d:2.2s"></i></div>
+  <div class="steps">
+    <div class="rise" style="--d:.7s"><h3>Online</h3><p>Build the shop, the story and the fit promise where our 30&ndash;45 core already spends its time.</p></div>
+    <div class="rise" style="--d:1.5s"><h3>Pop-ups</h3><p>Test interest in market towns that border adventure country.</p></div>
+    <div class="rise" style="--d:2.3s"><h3>Shops</h3><p>Permanent shops once the best towns are proven.</p></div>
+  </div>
+  <div class="towns">
+    <p class="q rise" style="--d:2.7s">Where he already walks: market days, outdoor events, town-centre footfall.</p>
+    <div class="t fade" style="--d:3s"><span>Ambleside</span><span>Kendal</span><span>Keswick</span><span>Settle</span><span>Hebden Bridge</span><span>Hathersage</span><i class="brk"></i><span class="f">Bakewell</span><span>Tavistock</span><span>Betws-y-Coed</span><span>Crickhowell</span><span>Aviemore</span><span>Fort William</span></div>
+  </div>
+</section>
+
+<!-- 12 -->
+<section class="slide oat" aria-label="Where we are">
+  <h2 class="rise">Pre-launch, and plain about&nbsp;it.</h2>
+  <div class="two">
+    <div><h3 class="rise" style="--d:.3s">Done</h3><ul>
+      <li class="rise" style="--d:.5s"><svg class="ok" viewBox="0 0 40 40"><path pathLength="1" style="--d:.9s" d="M7 21 l9 9 L33 10"/></svg>Brand guidelines, version 1.1</li>
+      <li class="rise" style="--d:.65s"><svg class="ok" viewBox="0 0 40 40"><path pathLength="1" style="--d:1.05s" d="M7 21 l9 9 L33 10"/></svg>Hand-lettered wordmark and monogram</li>
+      <li class="rise" style="--d:.8s"><svg class="ok" viewBox="0 0 40 40"><path pathLength="1" style="--d:1.2s" d="M7 21 l9 9 L33 10"/></svg>Colour, type and tone of voice</li>
+      <li class="rise" style="--d:.95s"><svg class="ok" viewBox="0 0 40 40"><path pathLength="1" style="--d:1.35s" d="M7 21 l9 9 L33 10"/></svg>Print rules for garments, tags and labels</li>
+      <li class="rise" style="--d:1.1s"><svg class="ok" viewBox="0 0 40 40"><path pathLength="1" style="--d:1.5s" d="M7 21 l9 9 L33 10"/></svg>Price ladder and route to market</li>
+      <li class="rise" style="--d:1.25s"><svg class="ok" viewBox="0 0 40 40"><path pathLength="1" style="--d:1.65s" d="M7 21 l9 9 L33 10"/></svg>Rules for what we can and can&rsquo;t claim</li></ul></div>
+    <div><h3 class="rise" style="--d:.5s">Still to do</h3><ul>
+      <li class="rise" style="--d:1.3s"><svg class="todo" viewBox="0 0 40 40"><circle cx="20" cy="20" r="14"/></svg>Trade mark search</li>
+      <li class="rise" style="--d:1.45s"><svg class="todo" viewBox="0 0 40 40"><circle cx="20" cy="20" r="14"/></svg>Choose the blank and make samples</li>
+      <li class="rise" style="--d:1.6s"><svg class="todo" viewBox="0 0 40 40"><circle cx="20" cy="20" r="14"/></svg>Certificates on file</li>
+      <li class="rise" style="--d:1.75s"><svg class="todo" viewBox="0 0 40 40"><circle cx="20" cy="20" r="14"/></svg>Unit costs and wash tests</li>
+      <li class="rise" style="--d:1.9s"><svg class="todo" viewBox="0 0 40 40"><circle cx="20" cy="20" r="14"/></svg>First photo shoot</li>
+      <li class="rise" style="--d:2.05s"><svg class="todo" viewBox="0 0 40 40"><circle cx="20" cy="20" r="14"/></svg>A live shop</li></ul></div>
+  </div>
+</section>
+
+<!-- 13 -->
+<section class="slide pine dk" aria-label="Roadmap">
+  <h2 class="rise">From guidelines to first&nbsp;sale.</h2>
+  <div class="rm">
+    <div class="rise" style="--d:.4s"><div class="ph-line grow" style="--d:.5s"></div><h3>Blockers</h3><p class="dt ph">[Dates to confirm]</p><ul><li>Trade mark search</li><li>One-colour vector masters</li><li>Choose the blank, make S and XL samples</li><li>Neck print or woven label</li></ul></div>
+    <div class="rise" style="--d:.8s"><div class="ph-line grow" style="--d:.9s"></div><h3>Prove it</h3><p class="dt ph">[Dates to confirm]</p><ul><li>Label and embroidery strike-offs</li><li>CMYK proofs and lab dips</li><li>Wash tests</li><li>Certificates on file</li></ul></div>
+    <div class="rise" style="--d:1.2s"><div class="ph-line grow" style="--d:1.3s"></div><h3>Launch</h3><p class="dt ph">[Dates to confirm]</p><ul><li>First capsule</li><li>First photo shoot</li><li>Online shop live</li></ul></div>
+    <div class="rise" style="--d:1.6s"><div class="ph-line grow" style="--d:1.7s"></div><h3>Then</h3><p class="dt ph">[Dates to confirm]</p><ul><li>Pop-ups in market towns</li><li>Shops, once the best towns are proven</li></ul></div>
+  </div>
+</section>
+
+<!-- 14 -->
+<section class="slide oat" aria-label="Risks">
+  <h2 class="rise">What could go&nbsp;wrong.</h2>
+  <div class="risk">
+    <div class="r rise" style="--d:.3s"><div class="k">It&rsquo;s a share game</div><p class="a">No market growth to lean on. We win at first touch, on fabric weight and fit.</p></div>
+    <div class="r rise" style="--d:.5s"><div class="k">The name has other meanings</div><p class="a">Drift also means drift racing and snow. We define the word on the first screen and search the trade mark in car-culture clothing too.</p></div>
+    <div class="r rise" style="--d:.7s"><div class="k">The price may not hold</div><p class="a">&pound;35&ndash;45 is indicative. We test it against real unit costs before launch.</p></div>
+    <div class="r rise" style="--d:.9s"><div class="k">Claims we can&rsquo;t prove</div><p class="a">No certificate, no claim. We never say &ldquo;eco-friendly&rdquo; without the detail behind it.</p></div>
+    <div class="r rise" style="--d:1.1s"><div class="k">Our colours aren&rsquo;t all ours</div><p class="a">Green and oatmeal are common in outdoor wear. Ember is what&rsquo;s ours, so it leads.</p></div>
+  </div>
+</section>
+
+<!-- 15 -->
+<section class="slide soot dk" aria-label="Team">
+  <h2 class="rise">Two founders.</h2>
+  <div class="team">
+    <div class="rise" style="--d:.4s"><div class="hair grow" style="--d:.4s"></div><div class="nm">Ben</div><p class="rl">Design and the artwork</p><p>Graphic design, prepress and print production. Draws the art for the range.</p><p class="ph" style="margin-top:14px">[Surname and short bio]</p></div>
+    <div class="rise" style="--d:.7s"><div class="hair grow" style="--d:.7s"></div><div class="nm ph" style="color:var(--ember-light)">[J]</div><p class="rl ph">[Role]</p><p class="ph">[Background and what J leads]</p></div>
+    <div class="more rise" style="--d:1.1s"><p class="ph">[Advisers and experts, including who is helping choose the blank and the fabric]</p></div>
+  </div>
+</section>
+
+<!-- 16 -->
+<section class="slide pine dk ask" aria-label="The ask">
+  <h2 class="rise"><span class="ph">[&pound;__]</span> to reach our first&nbsp;sale.</h2>
+  <p class="terms rise ph" style="--d:.5s">[Terms: instrument, valuation, timing]</p>
+  <img class="wm2 wipe" style="--d:.9s" src="assets/wordmark-oat.png" alt="drift">
+  <p class="tg serif rise" style="--d:1.9s">Take the long way. Stay a while.</p>
+  <p class="ct rise ph" style="--d:2.1s">[Email] &middot; [Phone]</p>
+  <div class="use">
+    <p class="h rise" style="--d:.6s">Where the money goes</p>
+    <div class="r rise" style="--d:.8s">Product development and samples<b class="ph">[__%]</b></div>
+    <div class="r rise" style="--d:.95s">Certification and wash testing<b class="ph">[__%]</b></div>
+    <div class="r rise" style="--d:1.1s">First production run<b class="ph">[__%]</b></div>
+    <div class="r rise" style="--d:1.25s">Brand photography<b class="ph">[__%]</b></div>
+    <div class="r rise" style="--d:1.4s">Online shop<b class="ph">[__%]</b></div>
+    <div class="r rise" style="--d:1.55s">Market-town pop-ups<b class="ph">[__%]</b></div>
+  </div>
+</section>
+
+<div class="ui">
+  <button class="nav" id="prev" aria-label="Previous slide"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <span class="cnt" id="cnt" aria-live="polite">1 / 16</span>
+  <button class="nav" id="next" aria-label="Next slide"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+</div>
+<div class="prog" aria-hidden="true"><i id="bar"></i></div>
+</div>
+
+<div class="rot" id="rot" role="dialog" aria-label="Orientation">
+  <p>This deck is built for a wide screen. Turn your phone sideways for the best view.</p>
+  <button id="rotgo">Continue anyway</button>
+</div>
+
+<script>
+(function(){
+  var st=document.getElementById('stage'),sl=[].slice.call(document.querySelectorAll('.slide')),
+      cnt=document.getElementById('cnt'),bar=document.getElementById('bar'),i=0;
+  function fit(){var k=Math.min(innerWidth/1920,innerHeight/1080);st.style.transform='translate(-50%,-50%) scale('+k+')'}
+  function go(n){
+    n=Math.max(0,Math.min(sl.length-1,n));
+    sl.forEach(function(s,j){var on=j===n;s.classList.toggle('on',on);s.setAttribute('aria-hidden',on?'false':'true')});
+    st.classList.toggle('lt',sl[n].classList.contains('oat'));i=n;cnt.textContent=(n+1)+' / '+sl.length;
+    bar.style.transform='scaleX('+((n+1)/sl.length)+')';
+    try{history.replaceState(null,'','#'+(n+1))}catch(e){}
+  }
+  function fromHash(){var h=parseInt(location.hash.slice(1),10);return isNaN(h)?0:h-1}
+  addEventListener('resize',fit);fit();if(/[?&]still/.test(location.search))document.body.classList.add('still');document.body.classList.add('boot');go(fromHash());requestAnimationFrame(function(){requestAnimationFrame(function(){document.body.classList.remove('boot')})});
+  addEventListener('hashchange',function(){go(fromHash())});
+  addEventListener('keydown',function(e){
+    if(e.metaKey||e.ctrlKey||e.altKey)return;
+    var k=e.key;
+    if(k==='ArrowRight'||k==='ArrowDown'||k==='PageDown'||k===' '||k==='Enter'){e.preventDefault();go(i+1)}
+    else if(k==='ArrowLeft'||k==='ArrowUp'||k==='PageUp'||k==='Backspace'){e.preventDefault();go(i-1)}
+    else if(k==='Home'){go(0)}else if(k==='End'){go(sl.length-1)}
+  });
+  document.getElementById('next').addEventListener('click',function(e){e.stopPropagation();go(i+1)});
+  document.getElementById('prev').addEventListener('click',function(e){e.stopPropagation();go(i-1)});
+  st.addEventListener('click',function(e){
+    if(e.target.closest('button,a'))return;
+    var r=st.getBoundingClientRect();go(e.clientX-r.left<r.width*.25?i-1:i+1);
+  });
+  var x0=null;
+  addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+  addEventListener('touchend',function(e){if(x0===null)return;var d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)go(i+(d<0?1:-1));x0=null},{passive:true});
+  document.getElementById('rotgo').addEventListener('click',function(){document.getElementById('rot').classList.add('gone')});
+})();
+</script>
+</body>
+</html>
