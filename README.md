@@ -4,6 +4,8 @@ Interactive, animated brand guidelines for Drift. Open `index.html`, or view it 
 
 Draft v1.0, 29 November 2026. Values marked "Proposed" are not yet confirmed.
 
+Updated 3 December 2026: proposed extended palette (`#colour-extended`) and generated tee concept mock-ups (`img/concepts/`). Concepts are direction tests, not final artwork.
+
 Photographs are Unsplash reference images (Unsplash Licence), used as placeholders until Drift's own photography is ready.
 
 ## Investor pitch deck
